@@ -1,0 +1,1 @@
+setInterval(()=>{const m=document.getElementById('map'),v=m&&m.classList.contains('big');for(const b of document.querySelectorAll('button'))if(/^Zoom [+−]$/.test(b.textContent))b.style.display=v?'':'none'},200)
