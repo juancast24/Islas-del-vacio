@@ -1,0 +1,1 @@
+(()=>{const t=setInterval(()=>{for(const b of document.querySelectorAll('button:not(.lb button)'))if(b.id==='engb'||/^(Guardar|Clima|Mando: .*)$/.test(b.textContent))b.classList.add('fuera')},300)})()
