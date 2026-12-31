@@ -1,0 +1,71 @@
+<meta charset="utf-8"><link rel="stylesheet" href="css/01.css">
+<div id="cargaJuego" class="cargando" role="status"><b>Islas del Vacío</b><i></i><span>Cargando el juego…</span></div>
+<div id="cargaNave" class="cargando" role="status"><i></i><span>Cargando nave…</span></div>
+<script>(()=>{let listoDesde=0;const t0=Date.now(),reloj=setInterval(()=>{const l=document.getElementById('lobby'),fin=document.readyState==='complete';if(fin&&!listoDesde)listoDesde=Date.now();
+const ok=fin&&l&&[...l.querySelectorAll('img')].every(i=>i.naturalWidth>0);
+if(ok||listoDesde&&Date.now()-listoDesde>10000||Date.now()-t0>60000){clearInterval(reloj);setTimeout(()=>{document.getElementById('cargaJuego').remove();window.__arrancado=true},300)}},150);
+let tope;const nave=v=>{const c=document.getElementById('cargaNave');c.style.display=v?'flex':'none';clearTimeout(tope);if(v)tope=setTimeout(()=>nave(false),20000)};
+window.__cargaNave=nave;})()</script>
+<link rel="stylesheet" href="css/02.css">
+<link rel="stylesheet" href="css/03.css">
+<link rel="stylesheet" href="css/04.css">
+<link rel="stylesheet" href="css/05.css">
+<link rel="stylesheet" href="css/06.css">
+<!doctype html><html lang="es"><meta charset="utf-8">
+<title>Islas del Vacío — Frontera Abierta</title>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Islas del Vacío"><meta name="theme-color" content="#040a16">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<div id="hud" class="p">Cargando…</div>
+<div id="help" class="p">W / S acelerar y frenar · SHIFT turbo · X parar<br>Arrastra el ratón o usa flechas para apuntar<br>A / D moverse de lado · Q / E alabeo · ESPACIO / C subir y bajar<br>G hangar (en una base) · F (mantener) minar · T disparar · R pinzas · H ocultar ayuda · M sonido · L aterrizar/despegar · I motores<br>N ampliar mapa · V cámara libre · clic derecho gira · rueda zoom<br>En una base: 1 taladro · 2 bodega · 3 motor</div>
+<div id="msg" class="p">Despega y apunta a un planeta: se entra volando.</div>
+<div id="touch"><button data-k="KeyW">Acelerar</button><button data-k="KeyS">Frenar</button><button data-k="ShiftLeft">Turbo</button><button data-k="Space">Subir</button><button data-k="KeyC">Bajar</button><button data-k="KeyF">Minar</button><button data-k="KeyL">Aterrizar</button><button id="engb">Motor</button><button id="camb">Cámara</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="js/cargador.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="css/07.css">
+
+
+
+
+</html><link rel="stylesheet" href="css/08.css">
+<link rel="stylesheet" href="css/09.css">
+
+<link rel="stylesheet" href="css/10.css">
+
+<link rel="stylesheet" href="css/11.css">
+
+
+
+
+
+
+<link rel="stylesheet" href="css/12.css">
