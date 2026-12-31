@@ -1,0 +1,22 @@
+/* celular: sin zoom por doble toque ni selección de texto */
+*{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas,#stick,#knob,#acc button,#touch button,.pad button{touch-action:none}
+/* zona táctil del joystick más amplia */
+#stick::after{content:'';position:absolute;inset:-26px;border-radius:50%}
+/* con mando de joystick sobran Avanzar y Frenar */
+body.mj [data-k=KeyW],body.mj [data-k=KeyS]{display:none!important}
+@media (max-height:430px){#acc{transform:scale(.82);transform-origin:100% 100%}}
+#gira{display:none}
+@media (orientation:portrait) and (max-width:600px){#gira{display:block;position:fixed;left:50%;top:38%;transform:translateX(-50%);z-index:60;pointer-events:none;background:#0a1626e6;color:#fff;font:14px sans-serif;padding:10px 16px;border-radius:20px;white-space:nowrap;animation:adios 1s 5s forwards}}
+@keyframes adios{to{opacity:0;visibility:hidden}}
+/* hologramas de cabina sobre la pantalla: nunca los tapan los botones */
+.holo2d{position:fixed;z-index:2;pointer-events:none;display:none;filter:drop-shadow(0 0 8px #3bbcff66)}
+#holo0,#holo1{width:min(24vw,200px);top:8px;border-radius:8px}
+#holo0{left:8px;transform:perspective(500px) rotateY(16deg)}
+#holo1{right:64px;transform:perspective(500px) rotateY(-16deg)}
+#holoR{width:96px;height:96px;left:50%;margin-left:-48px;bottom:58px;border-radius:50%;background:#0b3a5c99;border:2px solid #7fe4ff}
+@media(orientation:portrait){#holo0,#holo1{width:46vw;top:58px}#holo0{left:2vw}#holo1{right:2vw}#holoR{top:calc(72px + 36vw);bottom:auto}
+ #clima{top:auto!important;bottom:calc(272px + env(safe-area-inset-bottom))!important;white-space:nowrap}#shop{top:calc(186px + 36vw)!important}}
+#shop{position:fixed!important;left:50%!important;right:auto!important;bottom:auto!important;top:54px;transform:translateX(-50%);z-index:6;grid-auto-flow:column!important;grid-template-columns:none!important;width:max-content;max-width:92vw}
+@media(orientation:portrait){body:not(.encabina) #shop{top:42%!important}}
+body.encabina #menu{top:8px!important;right:8px!important}

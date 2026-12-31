@@ -1,0 +1,3 @@
+#cruz{position:fixed;left:8px;bottom:calc(14px + env(safe-area-inset-bottom));display:none;grid-template:repeat(3,48px)/repeat(3,48px);gap:2px;z-index:3}
+#cruz button{padding:0;font-size:22px;touch-action:none;border-radius:6px;background:#10223a99}#cruz button.p{background:#7fc8ffaa}
+body.movil:not(.mj) [data-k=KeyW],body.movil:not(.mj) [data-k=KeyS]{display:none!important}.holo2d{display:none!important}

@@ -1,0 +1,10 @@
+/* HUD circular: las posiciones las reparte js/17_hud.js sin dejar huecos */
+#acc,#pie{width:240px!important;height:240px!important;pointer-events:none}
+#acc button,#pie button,#baja{position:absolute!important;pointer-events:auto;box-sizing:border-box;border-radius:50%!important;padding:0!important;margin:0;font-size:0!important;background-color:#0b1a2ee6!important;background-repeat:no-repeat!important;background-position:center!important;background-size:58%!important;border:2px solid #8fd0ff99!important;box-shadow:0 0 0 3px #040a1680,inset 0 0 14px #2a6aa055}
+#acc button:active,#pie button:active{background-color:#2a5f8f!important;transform:scale(.93)}
+#acc button[hidden],#pie button[hidden]{display:none!important}
+#acc button[data-tono=fuego]{border-color:#ff6a5a!important}
+#acc button[data-tono=mina],#pie button[data-tono=mina]{border-color:#ffb52e!important}
+.movil #msg{bottom:calc(264px + env(safe-area-inset-bottom))!important}
+@media(max-width:389px){#acc,#pie{transform:scale(.86)!important;transform-origin:100% 100%}}
+@media(orientation:landscape){.movil #msg{bottom:10px!important}}

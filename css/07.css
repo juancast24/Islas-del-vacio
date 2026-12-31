@@ -1,0 +1,5 @@
+.lb .carpeta{width:min(92vw,340px);background:#0d1a30;border:2px solid #3c6ea8;border-radius:12px;text-align:left;flex:none}
+.lb .carpeta summary{padding:12px 14px;font-weight:700;color:#ffd27a;cursor:pointer}
+.lb .opcion{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px}.lb .opcion button,.lb .opcion select{min-width:112px;padding:8px 12px}
+.lb .carpeta>button{display:block;margin:6px auto 12px}
+#arriba button.fuera,button.fuera{display:none!important}

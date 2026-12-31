@@ -1,0 +1,14 @@
+/* acomodo en celular y versión */
+#version{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(6px + env(safe-area-inset-bottom));color:#9fc4ee;font:12px system-ui;pointer-events:none}
+.movil #hud{z-index:5;background:#06101ef2!important}
+@media (max-height:460px){
+.lb{gap:6px!important;padding:6px!important}.lb h1{font-size:20px!important}
+.lb .av{height:168px!important;width:112px!important;gap:2px!important}.lb .av img{width:96px!important;height:108px!important}
+.lb .ir{padding:7px 36px!important}.lb button{padding-top:6px;padding-bottom:6px}
+.movil #map:not(.big){width:90px!important;height:90px!important}
+.movil #acc{transform:scale(.94)!important}
+#energia{flex-direction:row!important}
+.movil #msg{bottom:74px!important}
+body .movil button.misiones,#misiones{top:48px!important}}
+@media (orientation:portrait){.movil #msg{bottom:calc(312px + env(safe-area-inset-bottom))!important}#misiones{top:146px!important}}
+@media (max-height:460px) and (orientation:landscape){.movil #map:not(.big){right:calc(196px + env(safe-area-inset-right))!important}}
