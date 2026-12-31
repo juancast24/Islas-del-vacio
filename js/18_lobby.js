@@ -79,7 +79,7 @@ function entrar(v){const a=AVATARES[avatar];
  else if(avatar!==puesto)vestir(a.datos(),a.esc,()=>{for(const m of llamas)m.position.set(m.position.x,a.llama[0],a.llama[1])});
  jugando=true;puesto=avatar;poner('avatar',avatar);v.remove();pausar(false);audio()}
 function lobby(){if(document.getElementById('lobby'))return;const v=panel();v.id='lobby';if(jugando)pausar(true);
- el('small','Pre-Beta · Build 120',v).id='version';
+ el('small','V de Prueba · Build 120',v).id='version';
  el('h1','Islas del Vacío',v);const f=el('div','',v,'fila'),cartas={};
  for(const[k,a]of Object.entries(AVATARES)){const b=cartas[k]=boton('',()=>{avatar=k;for(const n in cartas)cartas[n].classList.toggle('sel',n===k)},f,'av'+(k===avatar?' sel':'')),img=el('img','',b);el('span',a.nombre,b);img.alt=a.nombre;if(a.img)img.src=a.img;retrato(a.datos,u=>img.src=u)}
  boton(jugando?'Continuar':'Jugar',()=>entrar(v),v,'ir');
