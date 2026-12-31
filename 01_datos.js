@@ -1,0 +1,3 @@
+/* escala 2: la posición guardada con el tamaño anterior ya no sirve */
+try{if(localStorage.getItem('islas-escala')!=='2'){const d=JSON.parse(localStorage.getItem('islas-vacio-save'));if(d){delete d.pos;localStorage.setItem('islas-vacio-save',JSON.stringify(d))}localStorage.setItem('islas-escala','2')}}catch(e){}
+window.CRAB=ASSET["CRAB"];window.PILOTO=ASSET["PILOTO"];window.NAVES={juggernaut:ASSET["juggernaut"],manta:ASSET["manta"],tejon:ASSET["tejon"],colibri:ASSET["colibri"],mamut:ASSET["mamut"]};window.MINI={juggernaut:'assets/miniaturas/juggernaut.jpg',manta:'assets/miniaturas/manta.jpg',tejon:'assets/miniaturas/tejon.jpg',crab:'assets/miniaturas/crab.jpg',colibri:'assets/miniaturas/colibri.jpg',mamut:'assets/miniaturas/mamut.jpg'};
