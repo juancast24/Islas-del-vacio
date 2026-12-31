@@ -1,2 +1,0 @@
-.cargando{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 30%,#15294d,#040a16 70%);color:#fff;font:16px system-ui,sans-serif;text-align:center}
-.cargando b{color:#ffd27a;font-size:26px}.cargando i{width:46px;height:46px;border-radius:50%;border:4px solid #3c6ea8;border-top-color:#ffd27a;animation:girar .9s linear infinite}@keyframes girar{to{transform:rotate(360deg)}}#cargaNave{display:none;background:#040a16d9}
