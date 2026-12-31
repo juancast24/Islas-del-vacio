@@ -61,6 +61,7 @@ function borrar(){const claves=['islas-vacio-save','islas-economia','islas-bases
 /* créditos */
 function creditos(){const v=panel(88);el('h1','Desarrollador',v);
  for(const t of['Islas del Vacío es desarrollado por '+AUTOR+'.','© 2026 '+AUTOR+'. Todos los derechos reservados.','Prohibido copiar, modificar, distribuir o divulgar este juego o cualquier parte de él sin autorización previa y por escrito del autor.','Las versiones de prueba son confidenciales: los testers no deben compartir el enlace, capturas ni videos sin permiso.'])el('p',t,v).style.cssText='max-width:420px;margin:0';
+ el('p','El Dubstep nunca muere',v).style.cssText='max-width:420px;margin:0;font-style:italic';
  boton('Volver',()=>v.remove(),v,'ir')}
 /* salir */
 function salir(){try{save()}catch(e){}pausar(true);if(ac)ac.suspend();window.close();
