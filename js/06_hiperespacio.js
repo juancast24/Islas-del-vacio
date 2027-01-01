@@ -22,7 +22,7 @@ function hiperespacio(mover){const c=document.createElement('canvas'),x=c.getCon
   x.textAlign='center';x.font='13px system-ui';
   const yo=P(ship.position.x+CENTROS[actual].x,ship.position.z+CENTROS[actual].z);
   if(z<.55){SISTEMAS.forEach((S,i)=>{const p=P(CENTROS[i].x,CENTROS[i].z);if(i===destino){x.strokeStyle='#ffb52e';x.setLineDash([6,6]);x.beginPath();x.moveTo(...yo);x.lineTo(...p);x.stroke();x.setLineDash([])}
-    punto(p,i===actual?13:10,'#'+new THREE.Color(S.luz).getHexString(),S.nombre,i===actual?'Estás aquí':i===destino?'Destino':'Toca para elegir');puntos.push({p,i})})}
+    punto(p,i===actual?13:10,'#'+new THREE.Color(S.luz).getHexString(),S.nombre,i===actual?'Estás aquí':i===destino?'Destino':'Toca para elegir');puntos.push({p,i})});const bh=window.__agujero;if(bh){const p=P(bh.centro.x,bh.centro.z);x.strokeStyle='#ffb52e';x.lineWidth=3;x.beginPath();x.arc(p[0],p[1],11,0,7);x.stroke();x.lineWidth=1;punto(p,8,'#000','Agujero negro',(ship.position.clone().add(CENTROS[actual]).distanceTo(bh.centro)/1000).toFixed(1)+' km')}}
   else{const sol=P(SOL.x+CENTROS[actual].x,SOL.z+CENTROS[actual].z);
     if(dentro){for(const d of defs){const p=P(d.pos.x+CENTROS[actual].x,d.pos.z+CENTROS[actual].z);x.strokeStyle='#7fc8ff33';x.beginPath();x.arc(sol[0],sol[1],Math.hypot(p[0]-sol[0],p[1]-sol[1]),0,7);x.stroke()}
      for(const d of defs)punto(P(d.pos.x+CENTROS[actual].x,d.pos.z+CENTROS[actual].z),Math.max(5,d.r*s),'#'+new THREE.Color(d.sky).getHexString(),d.name,(ship.position.distanceTo(d.pos)/1000).toFixed(1)+' km')}
