@@ -34,5 +34,5 @@ function hiperespacio(mover){const c=document.createElement('canvas'),x=c.getCon
  c.onpointermove=e=>{const a=dedos.get(e.pointerId);if(!a)return;const o=[...dedos].find(d=>d[0]!==e.pointerId);if(o){const d0=Math.hypot(a[0]-o[1][0],a[1]-o[1][1]),d1=Math.hypot(e.clientX-o[1][0],e.clientY-o[1][1]);if(d0>0&&d1>0)zoom(d1/d0);mov=99}else{px+=e.clientX-a[0];py+=e.clientY-a[1];mov+=Math.abs(e.clientX-a[0])+Math.abs(e.clientY-a[1])}dedos.set(e.pointerId,[e.clientX,e.clientY])};
  c.onpointerup=c.onpointercancel=e=>{dedos.delete(e.pointerId);if(mov<10&&z<.55)for(const q of puntos)if(q.i!==actual&&Math.hypot(e.clientX-q.p[0],e.clientY-q.p[1])<44){destino=q.i;rotulo()}};
  c.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.25:.8)};
- addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat)ver(!abierto)});
- const b=document.createElement('button');b.textContent='Mapa';b.onclick=()=>ver(true);const top=document.getElementById('arriba');if(top)top.append(b);else{b.style.cssText='position:fixed;z-index:20;left:50%;top:92px;transform:translateX(-50%)';document.body.append(b)}})();
+ addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat)window.__mapa3d?__mapa3d():ver(!abierto)});
+ const b=document.createElement('button');b.textContent='Mapa';b.onclick=()=>window.__mapa3d?__mapa3d():ver(true);const top=document.getElementById('arriba');if(top)top.append(b);else{b.style.cssText='position:fixed;z-index:20;left:50%;top:92px;transform:translateX(-50%)';document.body.append(b)}})();
