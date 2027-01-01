@@ -29,7 +29,7 @@ const defs=[
  {name:'Pyra',r:1000,pos:V(11000,3000,-2000),low:0xff5a12,mid:0x2a1a17,high:0x3d302c,top:0x6b5a52,sky:0xc4502a,amp:230,value:4,g:21,air:.9,cut:.45,sea:0xff5a10,haz:'lava',flora:'obsidiana'},
  {name:'Myca',r:1200,pos:V(-4000,-800,-9000),low:0x3a2452,mid:0x5d3f7a,high:0x2f7a6a,top:0xb6f0c8,sky:0x8d6ad0,amp:130,value:3,g:11,air:1.3,haz:'esporas',flora:'hongo'},
  {name:'Dunara',r:1300,pos:V(-12500,-1000,-3000),low:0xb8894a,mid:0xd9ae67,high:0xb4713e,top:0xf0d9a8,sky:0xe8c27a,amp:100,value:3,g:15,air:.8,haz:'arena',flora:'cactus',ring:0xc9b089},
- {name:'Abisal',r:1500,pos:V(3000,-2500,14500),low:0x0b3550,mid:0xd8c58c,high:0x2f8a6a,top:0x8fbf9a,sky:0x4f93c4,amp:200,value:5,g:16,air:1.2,cut:.52,sea:0x0e5f86,haz:'tormenta',flora:'coral'}];
+ {name:'Abisal',r:1500,pos:V(3000,-2500,14500),low:0x0b3550,mid:0xd8c58c,high:0x2f8a6a,top:0x8fbf9a,sky:0x4f93c4,amp:200,value:5,g:16,air:1.2,cut:.68,fondo:90,sea:0x0e5f86,haz:'tormenta',flora:'coral'}];
 Object.assign(defs[1],{flora:'aguja'});Object.assign(defs[2],{flora:'hielo'});
 
 [0,2,3,4,6].forEach(i=>defs[i].rio=true);
@@ -44,6 +44,7 @@ function relieve(P,d){const h=relieve0(P,d),mar=P.haz==='lava'?0:P.sea?P.r+2.5:P
 function relieve0(P,d){ // radio del terreno en la dirección d
  const q=d.clone().multiplyScalar(3.2).addScalar(P.seed);let n=fbm(q,6),ridge=1-Math.abs(noise(q.x*3,q.y*3,q.z*3)*2-1);
  let h=Math.max(0,n-(P.cut||.4))*P.amp*2.2+ridge*ridge*Math.max(0,n-.5)*P.amp*1.6;
+ if(P.fondo)h-=P.fondo*Math.min(1,Math.max(0,((P.cut||.4)-n)*7));
  h+=sm(noise(q.x*.8+9,q.y*.8,q.z*.8),.5,.72)*ridge*ridge*ridge*P.amp*.4;
  if(P.pico){const u=Math.max(0,1-d.angleTo(P.pico)/.17);h+=u*u*P.amp*1.4*(.7+.3*ridge)}
  if(P.rio)h=THREE.MathUtils.lerp(h,-13,1-sm(Math.abs(noise(q.x*1.3+4,q.y*1.3,q.z*1.3)-.5),.025,.1));
@@ -1011,7 +1012,7 @@ shake=Math.max(0,shake-dt*2);cam.position.x+=(Math.random()-.5)*shake*2;cam.posi
  $('hud').innerHTML=`<b>${T.name}</b> · ${T.marca}<br>${alt<P.r*1.2?P.name+' · '+(alt<P.r*.25?'Troposfera':alt<P.r*.5?'Estratosfera':alt<P.r*.8?'Mesosfera':'Exosfera')+' · altura '+Math.max(0,alt|0)+' m':'Espacio abierto'}<br>${reloj}<br>Gravedad ${(grav/14).toFixed(2)} g · Aire ${Math.min(100,dens*100)|0}%<br>Casco ${Math.max(0,hull)|0}%${land?' · EN TIERRA':''}<br>Motor ${on?'ENCENDIDO':'APAGADO'} · ${speed>0?'Avance':speed<0?'Reversa':'Neutro'}<br>Velocidad ${speed|0} m/s${turbo?' · TURBO':''}<br>Combustible ${fuel|0}%<br>Bodega ${cargo}/${capT()} (raro ${rare}) · Créditos ${credits}<br>Láser ${heat*100|0}%${hot?' · ENFRIANDO':''}<br>${target?(target.rich?'Mineral raro':target.rock?'Asteroide':'Cristal')+' al alcance: mantén F':'Base '+P.name+': '+(ship.position.distanceTo(P.base)|0)+' m'}`;
  if((mapT-=dt)<=0){mapT=.1;drawMap(P,alt)}
  if(clamp(1.3-alt/(P.r*.45),0,1)>.4){for(const p of defs)p.tag.style.display='none';sunTag.style.display=beltTag.style.display='none'}
- pintarRumbo();pieTick(dt);window.__preCab&&__preCab();window.__clima&&__clima(dt,P);window.__naves&&__naves(dt,P,alt,inAtm);R.render(S,cam);window.__calor&&__calor();graficos(dt,P);window.__cab3d&&__cab3d()}
+ pintarRumbo();pieTick(dt);window.__preCab&&__preCab();window.__clima&&__clima(dt,P);window.__naves&&__naves(dt,P,alt,inAtm);window.__pose&&__pose(dt);R.render(S,cam);window.__posePost&&__posePost();window.__calor&&__calor();graficos(dt,P);window.__cab3d&&__cab3d()}
 requestAnimationFrame(tick);
 montar();
 const bh=document.createElement('button');bh.textContent='Naves';bh.onclick=abrirHangar;$('touch').append(bh);

@@ -41,5 +41,5 @@ window.__parabrisas=()=>{if(c.width!==Math.ceil(innerWidth*.6)||c.height!==Math.
  const k=SOL_K.value;if(k>.05){dir.copy(sun.position).sub(sun.target.position).normalize();d.copy(cam.position).addScaledVector(dir,500).project(cam);
   if(d.z<1&&Math.abs(d.x)<1.3&&Math.abs(d.y)<1.3){const a=(d.x+1)*W/2,b=(1-d.y)*H/2,R_=Math.max(W,H)*.55,g=x.createRadialGradient(a,b,0,a,b,R_),f=k*(1-.7*(C.lluvia||0)*cerca);
    g.addColorStop(0,'rgba(255,244,214,'+.55*f+')');g.addColorStop(.2,'rgba(255,224,160,'+.18*f+')');g.addColorStop(1,'rgba(255,210,140,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}}
- tex.needsUpdate=true;R.render(esc,ojo)};
+ window.__vidrio&&__vidrio(x,W,H,u,C,v,cerca,dt);tex.needsUpdate=true;R.render(esc,ojo)};
 })();
