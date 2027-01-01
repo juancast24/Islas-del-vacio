@@ -18,8 +18,8 @@ window.__vidrio=(x,W,H,u,C,v,cerca,dt)=>{const bajo=hondura(cam.position)>.3,nie
  if(nieve>.05&&!bajo&&hielo.length<130&&az()<nieve*dt*25){const[a,b]=borde(W,H);hielo.push({a,b,r:(8+az()*22)*u,g:0,o:az()*6})}
  if(arena>.05&&!bajo&&mugre.length<220&&az()<arena*dt*30)mugre.push({a:az()*W,b:az()*H,r:(2+az()*az()*22)*u,k:.15+az()*.3});
  const lava=bajo||lluvia>.2;
- if(bajo){const k=Math.max(0,Math.min(.5,(hondura(cam.position)-12)/110)),g=x.createRadialGradient(W/2,H*.5,H*.15,W/2,H*.5,Math.max(W,H)*.7);
-  g.addColorStop(0,'rgba(10,70,100,'+(.06+k*.5)+')');g.addColorStop(1,'rgba(0,14,32,'+(.2+k)+')');x.fillStyle=g;x.fillRect(0,0,W,H);
+ if(bajo){if(!window.__enCabina){const k=Math.max(0,Math.min(.5,(hondura(cam.position)-12)/110)),g=x.createRadialGradient(W/2,H*.5,H*.15,W/2,H*.5,Math.max(W,H)*.7);
+  g.addColorStop(0,'rgba(10,70,100,'+(.06+k*.5)+')');g.addColorStop(1,'rgba(0,14,32,'+(.2+k)+')');x.fillStyle=g;x.fillRect(0,0,W,H)} /* en cabina hay aire: sin filtro azul */
   /* láminas de agua que el vidrio aparta hacia los bordes; el centro queda libre */
   if(v>2&&flujo.length<46&&az()<dt*(10+v))flujo.push({a:az()*6.283,r:.5+az()*.2,g:.6+az()*1.8,m:.7+az()*.8,e:0})}
  for(let i=flujo.length-1;i>=0;i--){const f=flujo[i];f.e+=dt;f.r+=dt*(.18+Math.min(1,v/35)*.7);if(!bajo||f.e>f.m||f.r>1.5){flujo.splice(i,1);continue}
