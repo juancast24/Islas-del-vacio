@@ -49,7 +49,7 @@ let v=null;function panel(){if(v)v.remove();v=null;const L=lugar();if(!L)return 
 let hoja=0;function carpeta(v){const h=[...v.children],m=h.findIndex(e=>e.textContent==='Misiones'),t=h.findIndex(e=>e.textContent.startsWith('Taller:')),f=h.findIndex(e=>e.textContent==='Vender bodega');if(m<0||t<0||f<0)return;
  const barra=document.createElement('div');barra.style.cssText='display:flex;gap:4px;border-bottom:2px solid #ffd27a;width:min(100%,420px);justify-content:center';
  const caja=()=>{const c=document.createElement('div');c.style.cssText='display:flex;flex-direction:column;align-items:center;gap:8px;width:min(100%,420px);background:#0c1a30;border-radius:0 0 12px 12px;padding:10px;box-sizing:border-box';return c},c=[caja(),caja()];
- c[0].append(...h.slice(m+1,t));c[1].append(...h.slice(t,f));h[m].remove();v.insertBefore(barra,h[f]);v.insertBefore(c[0],h[f]);v.insertBefore(c[1],h[f]);
+ c[0].append(...h.slice(m+1,t));window.__buceo&&window.__buceo(c[0],boton,lugar(),panel);c[1].append(...h.slice(t,f));h[m].remove();v.insertBefore(barra,h[f]);v.insertBefore(c[0],h[f]);v.insertBefore(c[1],h[f]);
  const b=['📋 Misiones','🔧 Taller'].map((n,i)=>boton(n,()=>ver(i),barra)),ver=i=>{hoja=i;c.forEach((x,j)=>{x.style.display=i===j?'flex':'none';b[j].style.background=i===j?'#c97a0c':'#14243c';b[j].style.borderRadius='12px 12px 0 0'})};ver(hoja)}
 E.motor||={};let motorDe='';setInterval(()=>{if(motorDe===nave)return;if(!motorDe&&!E.motor[nave])E.motor[nave]=engine;motorDe=nave;engine=E.motor[nave]||1},100);
 window.__eco={AST,total:()=>(cuadrar(),total()),inv:()=>(cuadrar(),E.inv),
