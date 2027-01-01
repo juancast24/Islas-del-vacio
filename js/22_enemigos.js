@@ -2,7 +2,7 @@
 (()=>{
 let auto=false,disparando=false;try{auto=localStorage.getItem('auto')==='1'}catch(e){}
 let activos=true;try{activos=localStorage.getItem('enemigos')!=='0'}catch(e){}
-const V3=THREE.Vector3,lista=[],tiros=[];window.__drones=lista;let espera=60,antes=performance.now(),sistema=actual,pitido=0;
+const V3=THREE.Vector3,lista=[],tiros=[];window.__drones=lista;window.__guardias=(c,n)=>Array.from({length:n},(_,i)=>{const m=dron(),a=i*6.283/n;m.position.set(c.x+Math.cos(a)*180,c.y+60,c.z+Math.sin(a)*180);S.add(m);const e={m,hp:2,t:2+Math.random()*2,fase:a};lista.push(e);return e});let espera=60,antes=performance.now(),sistema=actual,pitido=0;
 const casco=new THREE.MeshStandardMaterial({color:0x2a2026,metalness:.4,roughness:.5,flatShading:true}),rojo=new THREE.MeshBasicMaterial({color:0xff4030}),
  gTiro=new THREE.SphereGeometry(1,8,6);
 function dron(){const g=new THREE.Group(),pon=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);g.add(o)};
@@ -30,7 +30,7 @@ function paso(){requestAnimationFrame(paso);const now=performance.now(),dt=Math.
   /* disparos del jugador, con ayuda de puntería */
   for(const b of balas){const a=p.clone().sub(b.m.position),r=a.length();if(r<400&&b.v.clone().normalize().dot(a.clone().normalize())>.985)b.v.lerp(a.setLength(b.v.length()),Math.min(1,dt*4));
    if(r<9+b.v.length()*dt){e.hp-=b.bomba?3:(b.dano||.5);b.t=0;b.bomba=false;emit(p,12,30,0xffa040,.5)}}
-  if(e.hp<=0){emit(p,120,70,0xff8030,1.4);sfx.explosion();credits+=60;say('Enemigo destruido: +60 coins');quitar(lista,i);save();continue}
+  if(e.hp<=0){emit(p,120,70,0xff8030,1.4);sfx.explosion();credits+=20;say('Enemigo destruido: +20 coins');quitar(lista,i);save();continue}
   if(d<min){min=d;cerca=e}}
  for(let i=tiros.length-1;i>=0;i--){const t=tiros[i],p0=t.m.position.clone();t.m.position.addScaledVector(t.v,dt);t.t-=dt;
   const c=new V3();new THREE.Line3(p0,t.m.position).closestPointToPoint(ship.position,true,c);

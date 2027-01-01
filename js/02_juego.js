@@ -495,7 +495,7 @@ function sobrante(f,caben,seguir){const c=document.createElement('div');c.style.
  const t=document.createElement('p');t.textContent=`Llevas ${cargo} de carga y en ${f.name} caben ${caben}. ¿Cambiar y descartar ${cargo-caben}?`;c.append(t);
  for(const[n,si]of[['Sí, descartar y cambiar',true],['No',false]]){const b=document.createElement('button');b.textContent=n;b.onclick=e=>{e.stopPropagation();c.remove();if(!si)return;let sobra=cargo-caben;const inv=window.__eco?window.__eco.inv():{};for(const k in inv){const q=Math.min(sobra,inv[k]);inv[k]-=q;sobra-=q}cargo=caben;if(window.__eco)window.__eco.gastar(0,0);save();seguir()};c.append(b)}
  hangar.append(c)}
-function abrirHangar(){if(hangar.style.display!=='none')return ver(false);if(av.on&&!av.esp){if(land&&land.body)return say('No puedes llamar naves en una luna.');for(const k in keys)keys[k]=false;pintar();return ver(true)}if(madre)return say('Vuelve primero al crucero (N).');if(!atBase&&!ancla)return say('El hangar está en las bases y estaciones.');for(const k in keys)keys[k]=false;speed=0;pintar();ver(true)}
+function abrirHangar(){if(hangar.style.display!=='none')return ver(false);if(av.on&&!av.esp){if(land&&land.body)return say('No puedes llamar naves en una luna.');for(const k in keys)keys[k]=false;pintar();return ver(true)}if(madre)return say('Vuelve primero al crucero (N).');if(!atBase&&!ancla&&!(av.on&&av.esp&&av.suelo))return say('El hangar está en las bases y estaciones.');for(const k in keys)keys[k]=false;speed=0;pintar();ver(true)}
 const flames=[];for(const x of[-2.04,-.96,.96,2.04,0,0,0]){const f=new THREE.Mesh(new THREE.ConeGeometry(.3,3,24,1,true).rotateX(-Math.PI/2).translate(0,0,-1.5),new THREE.MeshBasicMaterial({color:0x55b4ff,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));f.position.set(x,-.06,Math.abs(x)>1.5?-3.0:-3.6);ship.add(f);flames.push(f)}
 for(const f of flames){const u={o:{value:.5},t:{value:0}};f.material=new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,
   vertexShader:'varying float k;varying vec3 p;void main(){p=position;k=clamp(-position.z/3.,0.,1.);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -796,7 +796,7 @@ function soporte(p){const Y=V(0,1,0);const mb=window.__soporteBase&&__soporteBas
 function salirEVA(){const q=ship.quaternion,u=V(0,1,0).applyQuaternion(q),f=V(0,0,1).applyQuaternion(q),lado=f.clone().cross(u);
  av.esp=true;av.roca=null;av.u=u;av.fwd.copy(f);av.vel=V();av.P=near();av.pos.copy(ship.position).addScaledVector(lado,(land?3:ancho())+2);if(land)av.pos.addScaledVector(u,-clear+.5);
  av.quieta=land?null:ship.position.clone();speed=0;vel.set(0,0,0);av.on=true;on=false;camYaw=0;camPitch=.1;av.orb=0;freeCam=false;for(const c in keys)keys[c]=false;
- for(const b of document.querySelectorAll('#arriba button'))b.classList.toggle('apie-ok',/Bases|Ayuda|Pantalla|Mapa|Guardar/.test(b.textContent));
+ for(const b of document.querySelectorAll('#arriba button'))b.classList.toggle('apie-ok',/Naves|Bases|Ayuda|Pantalla|Mapa|Guardar/.test(b.textContent));
  tone(500,900,.2,'sine',.15);say('Caminata espacial: Saltar sube, Descender baja.')}
 function evaTick(dt){const tecla=c=>keys[c]?1:0;if(av.quieta){ship.position.copy(av.quieta);speed=0;vel.set(0,0,0)}
  const sup=soporte(av.pos);if(sup)av.u.lerp(sup.u,1-Math.exp(-6*dt)).normalize();const u=av.u;
@@ -848,7 +848,7 @@ function alternar(){
   av.esp=false;
   const P=near(),u=ship.position.clone().sub(P.pos).normalize(),f=V(0,0,1).applyQuaternion(ship.quaternion);f.addScaledVector(u,-f.dot(u)).normalize();
   const lado=f.clone().cross(u),d=ship.position.clone().addScaledVector(lado,ancho()+3).sub(P.pos).normalize();
-  av.P=P;av.pos.copy(d).multiplyScalar(radio(P,d)).add(P.pos);av.fwd.copy(lado).negate();av.vy=0;av.gas=1;for(const b of document.querySelectorAll('#arriba button'))b.classList.toggle('apie-ok',/Bases|Ayuda|Pantalla|Mapa|Guardar/.test(b.textContent));av.on=true;on=false;camYaw=0;camPitch=.1;av.orb=0;freeCam=false;for(const c in keys)keys[c]=false;tone(500,900,.2,'sine',.15);say('A pie. Mantén Saltar para volar; Recolectar junta cristales.')}
+  av.P=P;av.pos.copy(d).multiplyScalar(radio(P,d)).add(P.pos);av.fwd.copy(lado).negate();av.vy=0;av.gas=1;for(const b of document.querySelectorAll('#arriba button'))b.classList.toggle('apie-ok',/Naves|Bases|Ayuda|Pantalla|Mapa|Guardar/.test(b.textContent));av.on=true;on=false;camYaw=0;camPitch=.1;av.orb=0;freeCam=false;for(const c in keys)keys[c]=false;tone(500,900,.2,'sine',.15);say('A pie. Mantén Saltar para volar; Recolectar junta cristales.')}
  else{const k=cercana();if(!k)return say('Acércate a una nave para subir.');ship.visible=true;
   if(k!==nave){const f=FLOTA[k];if(cargo>cap+f.cap)return say('Vende carga antes: no cabe en esa nave.');const d=dejadas[k],b=new THREE.Box3().setFromObject(d?d.G:window.__base.aparcadas[k]);av.cambio={mesh:hullMesh,pos:d?d.G.position.clone():b.getCenter(new THREE.Vector3()),q:(d?d.G:ship).quaternion.clone()};dejar();quitar(k);nave=k;T=f;try{localStorage.setItem('nave',k)}catch(e){}montar();say('A bordo de '+f.name+'.')}else say('A bordo.');
   av.on=false;av.esp=false;on=!land;camYaw=camPitch=0;freeCam=false;for(const c in keys)keys[c]=false;tone(900,500,.2,'sine',.15)}}
@@ -1199,14 +1199,14 @@ function servicio(c,e,dt){const l=ship.position.clone().sub(c),h=Math.hypot(l.x,
  if(h<100&&y<clear&&y>-32){ship.position.y=c.y+(y>-14?clear:-32);vy=0}
  else if(h<36+clear&&y<=-32&&y>-150){const k=(36+clear)/Math.max(h,.1);ship.position.x=c.x+l.x*k;ship.position.z=c.z+l.z*k;speed*=.6}}
 function ambiente(){const ahora=performance.now(),dt=Math.min((ahora-antesA)/1000,.05);antesA=ahora;
- const g=ship.position.clone().add(CENTROS[actual]),lejos=Math.min(...CENTROS.map(c=>c.distanceTo(g)));hondo=damp(hondo,clamp((lejos-30000)/25000,0,1),2,dt);
+ const g=ship.position.clone().add(CENTROS[actual]),lejos=Math.min(...[...CENTROS,...(window.__refugios||[])].map(c=>c.distanceTo(g)));hondo=damp(hondo,clamp((lejos-30000)/25000,0,1),2,dt);
  sun.intensity=2.1*(1-.88*hondo);amb.intensity*=1-.75*hondo;stars.material.opacity*=1-.8*hondo;neb.material.uniforms.o.value*=1-.95*hondo;S.background.multiplyScalar(1-hondo);
  velo.style.opacity=hondo*.9;foco.intensity=hondo*.9;foco.position.copy(cam.position);
  bruma.visible=hondo>.02;bruma.material.opacity=hondo*.55;
  if(bruma.visible){const p=bruma.geometry.attributes.position,a=p.array,c=[ship.position.x,ship.position.y,ship.position.z];for(let i=0;i<a.length;i++)a[i]=c[i%3]+((((a[i]-c[i%3])%900)+1350)%900)-450;p.needsUpdate=true}
  if(!zumbido&&snd){const gn=A.createGain(),f=A.createBiquadFilter();gn.gain.value=0;f.type='lowpass';f.frequency.value=110;f.connect(gn);gn.connect(snd.out);for(const hz of[31,32.4,46.5]){const o=A.createOscillator();o.type='sawtooth';o.frequency.value=hz;o.connect(f);o.start()}zumbido=gn}
  if(zumbido)zumbido.gain.value=hondo*.22*(!window.__son||window.__son('juego'));
- const enEst=land&&land.body&&land.body.children.length>30;if(ancla&&!enEst)gracia=5;ancla=!!enEst;gracia-=dt;
+ const enEst=land&&land.body&&(land.body.children.length>30||!!land.body.userData.base);if(ancla&&!enEst)gracia=5;ancla=!!enEst;gracia-=dt;
  const E=extras[actual];if(E){E.G.visible=dentro;if(dentro)for(const e of E.est){e.aro.rotation.y+=dt*.12;servicio(e.G.position,e,dt)}}
  for(const t of SITIOS){const c=t.g.clone().sub(CENTROS[actual]),d=ship.position.distanceTo(c);t.G.position.copy(c);t.G.visible=!dentro&&d<30000;
   if(t.G.visible){t.e.aro.rotation.y+=dt*.06;servicio(c,t.e,dt)}

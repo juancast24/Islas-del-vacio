@@ -13,7 +13,7 @@ const aviso=document.createElement('div');aviso.style.cssText='position:fixed;le
 let dentroT=0,antes=performance.now(),golpe=0;
 (function paso(){requestAnimationFrame(paso);const now=performance.now(),dt=Math.min((now-antes)/1000,.05);antes=now;
  const p=ship.position,libre=!defs.some(P=>p.distanceTo(P.pos)<P.r*2.5),
- abismo=libre&&Math.min(...CENTROS.map(c=>c.distanceTo(p.clone().add(CENTROS[actual]))))>30000&&!muerto&&!av.on&&!land&&defs.every(P=>p.distanceTo(P.pos)>9000)&&!(window.__estaciones?__estaciones():[]).some(c=>c.distanceTo(p)<3000);
+ abismo=libre&&Math.min(...[...CENTROS,...(window.__refugios||[])].map(c=>c.distanceTo(p.clone().add(CENTROS[actual]))))>30000&&!muerto&&!av.on&&!land&&defs.every(P=>p.distanceTo(P.pos)>9000)&&!(window.__estaciones?__estaciones():[]).some(c=>c.distanceTo(p)<3000);
  window.__abismo=abismo;golpe-=dt;
  for(const o of cosas){o.visible=libre&&(o.isSprite||abismo);const d=o.position.clone().sub(p);
   for(const k of['x','y','z'])if(Math.abs(d[k])>L/2)o.position[k]-=Math.sign(d[k])*L;

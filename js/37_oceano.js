@@ -3,7 +3,7 @@
 const V3=THREE.Vector3,q0=new THREE.Quaternion();let q=false,fase=0;
 const hondura=pos=>{if(!window.defs&&typeof defs==='undefined')return 0;for(const P of defs)if(P.sea){const r=pos.distanceTo(P.pos),W=P.r+2.5;if(r<W&&r>P.r-140)return W-r}return 0};
 /* poses: se aplican justo antes de dibujar y se deshacen después */
-window.__pose=dt=>{q=false;if(!av.on||!J.muslo_I)return;const nada=!av.esp&&document.body.classList.contains('nada');if(!nada&&!av.esp)return;
+window.__pose=dt=>{q=false;if(!av.on||!J.muslo_I)return;const nada=!av.esp&&document.body.classList.contains('nada');if(!nada&&!(av.esp&&!av.suelo))return;
  const mueve=Math.abs(jx)+Math.abs(jy)>0.1||keys.KeyW||keys.KeyS;fase+=dt*(nada?(mueve?7:2.5):1.4);q0.copy(heroe.quaternion);q=heroe.position.clone();
  for(const[l,s]of[['I',1],['D',-1]]){const w=Math.sin(fase+(s>0?0:Math.PI));
   if(nada){J['brazo_'+l].rotation.x=mueve?-1.6+w*1.5:-.5+w*.3;J['brazo_'+l].rotation.z=s*(mueve?.35:1+w*.35);J['muslo_'+l].rotation.x=w*(mueve?.55:.3);J['pierna_'+l].rotation.x=.25+Math.max(0,-w)*.6}
