@@ -14,7 +14,7 @@
 | `herramientas/` | `unir.py` y `glb_a_blend.py` |
 
 
-# Aviso de derechos de autor y uso del proyecto
+## Aviso de derechos de autor y uso del proyecto
 Islas del Vacío, su código, diseño, recursos gráficos, documentación y demás materiales originales están protegidos por las normas aplicables de derecho de autor, en la medida en que sean obras originales y de titularidad de su respectivo autor.
 
 Queda prohibida la reproducción, distribución, publicación, adaptación, comunicación pública o divulgación de materiales protegidos del proyecto sin autorización previa y expresa del titular de los derechos, salvo los usos permitidos por la ley. No se autoriza retirar créditos, atribuirse la autoría ni redistribuir copias o modificaciones como propias.
