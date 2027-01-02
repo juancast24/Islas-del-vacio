@@ -38,13 +38,13 @@ function sonido(v){if(!ruido){if(!snd||!A)return;const b=A.createBuffer(1,A.samp
  ruido.g.gain.value=(v[0]*.11+v[2]*.14+v[4]*.035)*.35*(!window.__son||window.__son('juego'));ruido.f.frequency.value=v[0]?3200:v[2]?900:420}
 const tag=document.createElement('div');tag.id='clima';tag.style.cssText='position:fixed;z-index:4;left:50%;top:calc(26px + env(safe-area-inset-top));transform:translateX(-50%);padding:2px 10px;border-radius:12px;background:#08142466;color:#dfeaff;font:11px system-ui;white-space:nowrap;pointer-events:none';document.body.append(tag);
 const boton=document.createElement('button');boton.textContent='Clima';boton.className='apie-ok';(document.getElementById('arriba')||document.body).append(boton);
-let actual=null,repaso=0;boton.onclick=()=>{if(actual){actual.i++;actual.resta=90;say('Clima: '+TIPOS[actual.l[actual.i%actual.l.length]][0])}};
+let actual=null,repaso=0;boton.onclick=()=>{if(window.__multi)return say('En multijugador el clima es el mismo para todos.');if(actual){actual.i++;actual.resta=90;say('Clima: '+TIPOS[actual.l[actual.i%actual.l.length]][0])}};
 window.__forzarClima=(P,n)=>{const e=estado(P);e.l=[n];e.i=0;e.resta=999};
 const Y=V(0,1,0),gris=new T3.Color(),arenoso=new T3.Color(0x9a6b38);
 window.__clima=(dt,P)=>{U.t.value+=dt;const e=estado(P),rel=cam.position.clone().sub(P.pos),r=rel.length(),arriba=rel.divideScalar(r);
  const alt=r-nivel(P,arriba),cerca=clamp(1.4-alt/(P.r*.3),0,1),mar=P.sea&&r<P.r+2.5;actual=cerca>0?e:null;
- if((e.resta-=dt)<=0){e.i++;e.resta=60+Math.random()*60}
- const obj=TIPOS[window.__climaNo?'despejado':e.l[e.i%e.l.length]];for(let k=0;k<5;k++)e.v[k]=damp(e.v[k],obj[k+1],.45,dt);
+ if(window.__multi)e.i=Math.floor(Date.now()/75000)+P.name.length;else if((e.resta-=dt)<=0){e.i++;e.resta=60+Math.random()*60}
+ const obj=TIPOS[window.__climaNo&&!window.__multi?'despejado':e.l[e.i%e.l.length]];for(let k=0;k<5;k++)e.v[k]=damp(e.v[k],obj[k+1],.45,dt);
  const[ll,ni,ar,ry,vi]=e.v;
  e.moja=clamp(e.moja+dt*(ll>.3?ll*.09:-.025),0,1);e.nieva=clamp(e.nieva+dt*(ni>.3?.02:-.012),P.flora==='hielo'?.35:0,.85);
  U.viento.value=vi*cerca;U.moja.value=e.moja*cerca;U.nieva.value=e.nieva*cerca;

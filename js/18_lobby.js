@@ -41,7 +41,7 @@ function ajustes(){const v=panel(88);el('h1','Ajustes',v);
   const mando=[...document.querySelectorAll('button')].find(b=>b.textContent.startsWith('Mando:'));
   if(mando){const nom=()=>mando.textContent.includes('joystick')?'Joystick':'Botones';opcion('Mando',nom,()=>mando.click(),carpeta('Controles'))}
   const ju=carpeta('Juego');for(const[n,ver,cambiar]of window.__op||[])opcion(n,()=>sn(ver()),cambiar,ju);
-  opcion('Clima',()=>sn(!window.__climaNo),()=>{window.__climaNo=!window.__climaNo;poner('clima',window.__climaNo?'0':'1')},ju);
+  opcion('Clima',()=>sn(!window.__climaNo||!!window.__multi),()=>{if(window.__multi)return say('En multijugador el clima es el mismo para todos.');window.__climaNo=!window.__climaNo;poner('clima',window.__climaNo?'0':'1')},ju);
   const guardar=[...document.querySelectorAll('button')].find(b=>b.textContent==='Guardar');
   if(guardar)boton('Guardar partida',()=>guardar.click(),carpeta('Partida'));
   const rojo=b=>(b.style.cssText+=';background:#8f1d1d;border-color:#ff6a5a;flex:none',b);

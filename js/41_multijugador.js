@@ -1,7 +1,7 @@
 /* Multijugador fase 1: nombre y servidor en el lobby, otros pilotos, chat global y panel social */
 (()=>{
 /* Cambia esta dirección por la de tu servidor en Render */
-const SERVIDOR=/^(localhost|127\.)/.test(location.hostname)?'http://localhost:2567':'https://islas-del-vacio-servidor.onrender.com';
+const SERVIDOR=/^(localhost|127\.)/.test(location.hostname)?'http://localhost:2567':'https://TU-SERVIDOR.onrender.com';
 const leer=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},pon=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const el=(t,css,txt,padre)=>{const e=document.createElement(t);if(css)e.style.cssText=css;if(txt)e.textContent=txt;padre&&padre.append(e);return e};
 const CAJA='background:#0b1830ee;color:#eaf4ff;border:1px solid #4a7fb0;border-radius:10px;font:13px system-ui;';
@@ -11,13 +11,13 @@ const fila=el('div','display:flex;flex-direction:column;gap:6px;align-items:cent
 const nombre=el('input',CAJA+'padding:9px;width:220px;text-align:center;user-select:text','',fila);nombre.placeholder='Tu nombre';nombre.maxLength=16;nombre.value=leer('mp_nombre');nombre.oninput=()=>pon('mp_nombre',nombre.value);
 const lista=el('select',CAJA+'padding:9px;width:240px','',fila),aviso=el('small','color:#ffd27a','',fila);
 ['Jugar sin conexión','Servidor 1','Servidor 2'].forEach((t,i)=>{el('option','',t,lista).value=i});lista.value=srv;
-lista.onchange=()=>{srv=+lista.value;pon('mp_srv',srv);if(sala){sala.leave();sala=null}contar()};
+lista.onchange=()=>{srv=+lista.value;pon('mp_srv',srv);if(sala){sala.leave();sala=null;window.__multi=false;window.__mpDrones=false}contar()};
 async function contar(){if(!document.getElementById('lobby'))return;const t=setTimeout(()=>aviso.textContent='Despertando servidor…',2500);
- try{const r=await(await fetch(SERVIDOR+'/estado')).json();[1,2].forEach(i=>lista.options[i].textContent='Servidor '+i+' ('+r[i]+'/'+r.max+')');aviso.textContent=''}catch(e){aviso.textContent='Servidor no disponible'}clearTimeout(t)}
+ try{const r=await(await fetch(SERVIDOR+'/estado')).json();[1,2].forEach(i=>lista.options[i].textContent='Servidor '+i+' ('+r[i]+'/'+r.max+')');aviso.textContent=''}catch(e){aviso.textContent='Servidor no disponible: '+SERVIDOR}clearTimeout(t)}
 async function conectar(){if(!srv||sala||conectando)return;conectando=true;say('Conectando al servidor '+srv+'…');
  try{const c=new Colyseus.Client(SERVIDOR.replace(/^http/,'ws'));const av_=document.querySelector('#lobby .av.sel')||null,i=av_?[...av_.parentNode.children].indexOf(av_):+leer('mp_av');pon('mp_av',i);
   sala=await c.joinOrCreate('sala',{srv,nombre:nombre.value,avatar:i===1?'clasico':'dino'});
-  sala.onMessage('mundo',m=>{gente=m;const t=performance.now();for(const p of m)if(p.p){const h=hist.get(p.id)||[];h.push({t,p:p.p,q:p.q,a:actual});if(h.length>12)h.shift();hist.set(p.id,h)}});sala.onMessage('chat',m=>linea(m));sala.onMessage('invitacion',n=>{inv.firstChild.textContent=n+' te invita a su grupo';inv.style.display='block'});sala.onLeave(()=>{sala=null;say('Te desconectaste del servidor.')});
+  sala.onMessage('mundo',m=>{gente=m;const t=performance.now();for(const p of m)if(p.p){const h=hist.get(p.id)||[];h.push({t,p:p.p,q:p.q,a:actual});if(h.length>12)h.shift();hist.set(p.id,h)}});sala.onMessage('chat',m=>linea(m));sala.onMessage('invitacion',n=>{inv.firstChild.textContent=n+' te invita a su grupo';inv.style.display='block'});sala.onMessage('drones',a=>{window.__mpDrones=true;window.__netDrones&&__netDrones(a)});sala.onMessage('muerto',m=>__netMuerto(m.id,m.por===sala.sessionId));sala.onMessage('dtiro',m=>__netTiro(m.o,m.v));sala.onLeave(()=>{sala=null;window.__multi=false;window.__mpDrones=false;say('Te desconectaste del servidor.')});
   window.__multi=true;window.__mpSala=sala;sala.onMessage('disparo',m=>window.__trazo&&__trazo(m));for(const k in ang)ang[k]=0;say('Conectado al servidor '+srv+'.')}
  catch(e){say('No se pudo entrar: servidor lleno o apagado.')}conectando=false}
 addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#lobby button.ir'))conectar()},true);
@@ -70,6 +70,6 @@ setInterval(()=>{const l=document.getElementById('lobby');if(l&&!fila.isConnecte
  window.__mpGente=sala?gente:[];if(!sala){window.__mpSala=null;inv.style.display='none';window.__companeros=[];return}pintarSocial();
  const mg=(gente.find(p=>p.id===sala.sessionId)||{}).g;window.__companeros=mg?gente.filter(p=>p.g===mg&&p.id!==sala.sessionId&&p.p):[];
  const pie=!!av.on,pos=(pie?av.pos:ship.position).clone().add(CENTROS[actual]);
- sala.send('estado',{p:pos.toArray(),q:(pie?heroe:ship).quaternion.toArray(),nave,pie})},50);
+ sala.send('estado',{p:pos.toArray(),q:(pie?heroe:ship).quaternion.toArray(),nave,pie,s:!!(pie||gente.some(p=>p.id===sala.sessionId&&p.en)||(window.__seguro&&__seguro()))})},50);
 setInterval(contar,5000);setTimeout(contar,500);
 })();

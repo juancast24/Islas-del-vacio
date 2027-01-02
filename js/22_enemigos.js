@@ -16,21 +16,24 @@ const quitar=(l,i)=>{l[i].barra&&l[i].barra.remove();S.remove(l[i].m);l.splice(i
 /* lugar seguro: bases, estaciones y atmósfera baja */
 function seguro(){if(window.__abismo)return true;const p=ship.position,P=near();if(p.distanceTo(P.base)<350||p.distanceTo(P.pos)-P.r<250)return true;return(window.__estaciones?__estaciones():[]).some(c=>c.distanceTo(p)<350)}
 function paso(){requestAnimationFrame(paso);const now=performance.now(),dt=Math.min((now-antes)/1000,.05);antes=now;
- if(sistema!==actual||muerto||!activos){sistema=actual;limpiar();espera=Math.max(espera,40)}
- if(!activos||muerto)return ocultar();
+ const red=!!(window.__multi&&window.__mpDrones),on_=activos||!!window.__multi;
+ if(sistema!==actual||muerto||!on_){sistema=actual;limpiar();espera=Math.max(espera,40)}
+ if(!on_||muerto)return ocultar();
  const jugando=!av.on&&!land&&ship.visible,refugio=!jugando||seguro();
- if(!refugio&&(espera-=dt)<=0){espera=35+Math.random()*30;const n=Math.random()<.3?2:1;
+ if(!window.__multi&&!refugio&&(espera-=dt)<=0){espera=35+Math.random()*30;const n=Math.random()<.3?2:1;
   for(let i=lista.length;i<Math.min(3,lista.length+n);i++){const m=dron();m.position.set(Math.random()-.5,(Math.random()-.5)*.4,Math.random()-.5).normalize().multiplyScalar(800).add(ship.position);S.add(m);lista.push({m,hp:2,t:2+Math.random()*2,fase:Math.random()*6})}}
  let cerca=null,min=1e9;
- for(let i=lista.length-1;i>=0;i--){const e=lista[i],p=e.m.position,d=p.distanceTo(ship.position);if(d>2200){quitar(lista,i);continue}
+ for(let i=lista.length-1;i>=0;i--){const e=lista[i],p=e.m.position,d=p.distanceTo(ship.position);if(!red){if(d>2200){quitar(lista,i);continue}
   const meta=ship.position.clone();if(refugio)meta.copy(p).multiplyScalar(2).sub(ship.position);else if(d<120)meta.add(new V3(Math.cos(now/900+e.fase),Math.sin(now/1300+e.fase),Math.sin(now/900+e.fase)).multiplyScalar(220));
   const dir=meta.sub(p).normalize(),frente=new V3(0,0,1).applyQuaternion(e.m.quaternion).lerp(dir,Math.min(1,dt*1.8)).normalize();
   e.m.quaternion.setFromUnitVectors(new V3(0,0,1),frente);p.addScaledVector(frente,(d>400?95:55)*dt);
-  if(!refugio&&(e.t-=dt)<=0&&d<450){e.t=1.8+Math.random();const m=new THREE.Mesh(gTiro,rojo);m.position.copy(p);S.add(m);const v=ship.position.clone().sub(p).normalize();v.x+=(Math.random()-.5)*.08;v.y+=(Math.random()-.5)*.08;tiros.push({m,v:v.normalize().multiplyScalar(260),t:2.5});tone(520,120,.18,'square',.08)}
+  if(!refugio&&(e.t-=dt)<=0&&d<450){e.t=1.8+Math.random();const m=new THREE.Mesh(gTiro,rojo);m.position.copy(p);S.add(m);const v=ship.position.clone().sub(p).normalize();v.x+=(Math.random()-.5)*.08;v.y+=(Math.random()-.5)*.08;tiros.push({m,v:v.normalize().multiplyScalar(260),t:2.5});tone(520,120,.18,'square',.08)}}
+  else if(e.meta){p.lerp(e.meta,Math.min(1,dt*12));e.m.quaternion.slerp(e.giro,Math.min(1,dt*10))}
   /* disparos del jugador, con ayuda de puntería */
   for(const b of balas){const a=p.clone().sub(b.m.position),r=a.length();if(r<400&&b.v.clone().normalize().dot(a.clone().normalize())>.985)b.v.lerp(a.setLength(b.v.length()),Math.min(1,dt*4));
    if(r<9+b.v.length()*dt){e.hp-=b.bomba?3:(b.dano||.5);b.t=0;b.bomba=false;emit(p,12,30,0xffa040,.5)}}
-  if(e.hp<=0){emit(p,120,70,0xff8030,1.4);sfx.explosion();credits+=20;say('Enemigo destruido: +20 coins');quitar(lista,i);save();continue}
+  if(red){if(e.hp<e.sh){window.__mpSala&&__mpSala.send('golpe',{id:e.id,d:e.sh-e.hp});e.sh=e.hp}}
+  else if(e.hp<=0){emit(p,120,70,0xff8030,1.4);sfx.explosion();credits+=20;say('Enemigo destruido: +20 coins');quitar(lista,i);save();continue}
   if(d<min){min=d;cerca=e}}
  for(let i=tiros.length-1;i>=0;i--){const t=tiros[i],p0=t.m.position.clone();t.m.position.addScaledVector(t.v,dt);t.t-=dt;
   const c=new V3();new THREE.Line3(p0,t.m.position).closestPointToPoint(ship.position,true,c);
@@ -42,10 +45,20 @@ function paso(){requestAnimationFrame(paso);const now=performance.now(),dt=Math.
  alerta.style.display='block';alerta.textContent='⚠ Enemigo a '+(min|0)+' m'+(T.armas?'':' · sin armas: huye a una base o estación');
  if((pitido-=dt)<=0&&min<600){pitido=1.4;tone(880,880,.1,'square',.07)}
  const s=cerca.m.position.clone().project(cam);caja.style.display=s.z<1&&Math.abs(s.x)<1&&Math.abs(s.y)<1?'block':'none';caja.style.left=(s.x+1)*innerWidth/2+'px';caja.style.top=(1-s.y)*innerHeight/2+'px'}
+window.__seguro=()=>av.on||!!land||!ship.visible||seguro();
+const alta=(id,p)=>{const m=dron();m.position.copy(p);S.add(m);const e={id,m,hp:2,sh:2,meta:p.clone(),giro:new THREE.Quaternion(),nace:performance.now()};lista.push(e);return e};
+window.__netDrones=arr=>{const vivos=new Set();for(const d of arr){vivos.add(d.id);const p=new V3().fromArray(d.p).sub(CENTROS[actual]);if(p.distanceTo(ship.position)>2500)continue;
+  const e=lista.find(x=>x.id===d.id)||alta(d.id,p);e.meta.copy(p);e.giro.setFromUnitVectors(new V3(0,0,1),new V3().fromArray(d.f));if(d.hp<e.sh){e.hp=d.hp;e.sh=d.hp}}
+ for(let i=lista.length-1;i>=0;i--){const e=lista[i];if(!vivos.has(e.id)&&performance.now()-(e.nace||0)>1500)quitar(lista,i)}};
+window.__netMuerto=(id,mio)=>{const i=lista.findIndex(x=>x.id===id);if(i<0)return;const e=lista[i];e.hp=0;emit(e.m.position,120,70,0xff8030,1.4);sfx.explosion();quitar(lista,i);if(mio){credits+=20;say('Enemigo destruido: +20 coins');save()}};
+window.__netTiro=(o,v)=>{const m=new THREE.Mesh(gTiro,rojo);m.position.fromArray(o).sub(CENTROS[actual]);if(m.position.distanceTo(ship.position)>1500)return;S.add(m);tiros.push({m,v:new V3().fromArray(v),t:2.5});tone(520,120,.18,'square',.08)};
+const guardiasLocal=window.__guardias;window.__guardias=(c,n)=>{if(!window.__multi||!window.__mpDrones)return guardiasLocal(c,n);
+ const abs=c.clone().add(CENTROS[actual]),k='g'+abs.toArray().map(x=>Math.round(x/200)).join('_');window.__mpSala&&__mpSala.send('guardias',{k,p:abs.toArray(),n});
+ return Array.from({length:n},(_,i)=>lista.find(x=>x.id===k+'#'+i)||alta(k+'#'+i,c.clone().add(new V3(Math.cos(i*6.283/n)*180,60,Math.sin(i*6.283/n)*180))))};
 function ocultar(){for(const e of lista)if(e.barra)e.barra.style.display='none';alerta.style.display=caja.style.display='none'}
 const antesMarcas=window.__marcas;window.__marcas=mark=>{antesMarcas&&antesMarcas(mark);for(const e of lista)mark(e.m.position,'#ff3b30',10,'',900)};
 {const barra=null;if(barra){const b=document.createElement('button'),p=()=>0;b.onclick=e=>{e.stopPropagation();activos=!activos;try{localStorage.setItem('enemigos',activos?'1':'0')}catch(x){}p()};p();barra.append(b)}}
 const guarda=(k,x)=>{try{localStorage.setItem(k,x?'1':'0')}catch(e){}};
-window.__op=[['Enemigos',()=>activos,()=>{activos=!activos;guarda('enemigos',activos)}],['Auto apuntado',()=>auto,()=>{auto=!auto;guarda('auto',auto)}]];
+window.__op=[['Enemigos',()=>activos||!!window.__multi,()=>{if(window.__multi)return say('En multijugador los enemigos siempre están activos.');activos=!activos;guarda('enemigos',activos)}],['Auto apuntado',()=>auto,()=>{auto=!auto;guarda('auto',auto)}]];
 paso();
 })();
