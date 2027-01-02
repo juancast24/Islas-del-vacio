@@ -1,7 +1,7 @@
 /* Multijugador fase 1: nombre y servidor en el lobby, otros pilotos, chat global y panel social */
 (()=>{
 /* Cambia esta dirección por la de tu servidor en Render */
-const SERVIDOR=/^(localhost|127\.)/.test(location.hostname)?'http://localhost:2567':'https://TU-SERVIDOR.onrender.com';
+const SERVIDOR=/^(localhost|127\.)/.test(location.hostname)?'http://localhost:2567':'https://islas-del-vacio-servidor.onrender.com';
 const leer=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},pon=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const el=(t,css,txt,padre)=>{const e=document.createElement(t);if(css)e.style.cssText=css;if(txt)e.textContent=txt;padre&&padre.append(e);return e};
 const CAJA='background:#0b1830ee;color:#eaf4ff;border:1px solid #4a7fb0;border-radius:10px;font:13px system-ui;';
