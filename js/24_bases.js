@@ -34,7 +34,7 @@ function construir(tipo,caida=1.9){const G=new T3.Group();
   const llamas=[];for(const[x,z]of[[-10,0],[9,8],[9,-8]]){pon(G,cil(2.2,3.4,5,16),oscuro,x,-18,z);pon(G,new T3.TorusGeometry(3,.3,8,24),cian,x,-20.4,z).rotation.x=Math.PI/2;
    llamas.push(pon(G,new T3.ConeGeometry(2.3,9,16,1,true).rotateX(Math.PI),new T3.MeshBasicMaterial({color:0x6fd8ff,transparent:true,opacity:.55,blending:T3.AdditiveBlending,depthWrite:false}),x,-25,z))}
   const campo=pon(G,new T3.SphereGeometry(28,32,12,0,Math.PI*2,0,Math.PI/2),new T3.MeshBasicMaterial({color:0x5fd8ff,wireframe:true,transparent:true,opacity:.07,blending:T3.AdditiveBlending,depthWrite:false}));
-  G.userData={llamas,campo}}
+  campo.visible=false;G.userData={llamas,campo}}
  return G}
 /* colocar en la escena según sistema y planeta */
 const planeta=d=>d.s===actual&&defs.find(P=>P.name===d.p);
