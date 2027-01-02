@@ -9,7 +9,7 @@ if(!window.SIN3D){
  function rotulo(t,x,y,z){const c=document.createElement('canvas');c.width=512;c.height=96;const g=c.getContext('2d');g.fillStyle='#101a2ecc';g.fillRect(0,0,512,96);g.fillStyle='#ffc22e';g.font='bold 48px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(t,256,50);
   const o=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));o.scale.set(16,3,1);o.position.set(x,H+y,z);G.add(o)}
  /* bahías: x, z, ancho(x), largo(z), alto, lado del fondo */
- const B={};['crab','colibri','manta','tejon','mamut','bote'].forEach((k,i)=>B[k]=[-45,55+i*28,26,24,11,-1]);B.juggernaut=[46,100,34,66,24,0];B.crucero=[104,125,62,164,46,1];B.corsario=[46,172,32,58,40,0];
+ const B={};['crab','colibri','manta','tejon','mamut','bote','abejita'].forEach((k,i)=>B[k]=[-45,55+i*28,26,24,11,-1]);B.juggernaut=[46,100,34,66,24,0];B.crucero=[104,125,62,164,46,1];B.corsario=[46,172,32,58,40,0];
  /* base: texturas, hangares abovedados, murallas y torre (sin edificios detrás) */
  const paneles=(base,linea,rx,ry)=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,128,128);
   for(let a=0;a<4;a++)for(let b=0;b<4;b++){g.fillStyle=`rgba(255,255,255,${((a*7+b*3)%5)*.025})`;g.fillRect(a*32,b*32,32,32)}g.strokeStyle=linea;g.lineWidth=2;for(let a=0;a<=128;a+=32){g.strokeRect(a,0,0,128);g.strokeRect(0,a,128,0)}

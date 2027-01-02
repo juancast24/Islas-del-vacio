@@ -90,7 +90,7 @@ if(!barra.id)barra.style.cssText='position:fixed;left:50%;top:6px;transform:tran
 boton('Ajustes',ajustes,barra);boton('Lobby',()=>{try{save()}catch(e){}lobby()},barra);
 document.addEventListener('visibilitychange',()=>{if(!jugando||document.getElementById('lobby'))return;if(document.hidden){try{save()}catch(e){}pausar(true)}else pausar(false)});
 /* hangar: de la nave más pequeña a la más grande (eslora del modelo) */
-const ORDEN=['bote','crab','colibri','manta','tejon','mamut','corsario','juggernaut','crucero'],antes=pintar;
+const ORDEN=['bote','abejita','crab','colibri','manta','tejon','mamut','corsario','juggernaut','crucero'],antes=pintar;
 pintar=()=>{antes();const h=document.querySelector('h2');const caja=[...document.querySelectorAll('h2')].find(x=>x.textContent==='Hangar').parentElement,cerrar=caja.lastElementChild;
  const puesto=e=>{const i=ORDEN.findIndex(k=>FLOTA[k]&&e.textContent.includes(FLOTA[k].name));return i<0?99:i};
  caja.querySelectorAll('h3').forEach(x=>x.remove());[...caja.children].filter(e=>e.tagName!=='H2'&&e!==cerrar).sort((a,b)=>puesto(a)-puesto(b)).forEach(e=>caja.insertBefore(e,cerrar))};

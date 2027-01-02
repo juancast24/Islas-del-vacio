@@ -1,7 +1,7 @@
 /* audio espacial */
 if(!window.SIN3D)(()=>{
 /* motor: [onda, Hz base, armónico, turbina Hz, vol turbina, chorro Hz, vol chorro, pulso Hz, fondo pulso, inercia s, volumen, golpe] */
-const PERFIL={bote:['triangle',96,2.01,1150,.035,1300,.07,19,.35,.25,.10,.3],colibri:['sawtooth',150,1.5,2600,.07,3400,.11,34,.2,.18,.09,.35],
+const PERFIL={abejita:['sawtooth',190,1.5,2400,.05,3000,.09,38,.3,.18,.09,.3],bote:['triangle',96,2.01,1150,.035,1300,.07,19,.35,.25,.10,.3],colibri:['sawtooth',150,1.5,2600,.07,3400,.11,34,.2,.18,.09,.35],
  manta:['sine',82,1.5,720,.09,900,.14,7,.15,.5,.17,.55],crab:['sawtooth',48,1.51,430,.03,300,.16,11,.4,.6,.15,.7],
  tejon:['square',37,1.5,260,.02,240,.18,16,.65,.8,.12,.8],mamut:['sawtooth',31,1.02,150,.02,130,.3,4,.55,1.3,.17,1],
  juggernaut:['sawtooth',44,1.51,290,.06,360,.38,6,.35,1.1,.22,1.1],crucero:['sawtooth',55,2.98,330,.13,480,.55,2.6,.25,1.3,.34,1.4],corsario:['triangle',38,1.498,420,.1,620,.3,1.4,.5,.8,.26,.9]};
@@ -38,7 +38,7 @@ const ARMA={ligera:w=>{voz({f0:1500,f1:240,d:.09,v:.12,t:'square'});voz({f0:5000
  pesada:()=>{voz({f0:420,f1:38,d:.34,v:.3,t:'sawtooth'});voz({f0:1800,f1:120,d:.3,v:.35,ruido:'lowpass'});voz({f0:70,f1:30,d:.45,v:.4})},
  torpedo:()=>{golpeMetal(.2,.8);voz({f0:250,f1:1500,d:.9,v:.22,ruido:'bandpass',q:3});voz({f0:120,f1:520,d:.8,v:.1,t:'triangle'})},
  blaster:()=>{voz({f0:180,f1:1900,d:.14,v:.12,t:'sawtooth'});voz({f0:1900,f1:60,d:.5,v:.3,t:'square',espera:.13});voz({f0:3000,f1:100,d:.45,v:.3,ruido:'bandpass',espera:.13})}};
-const DUR={bote:.9,colibri:1.1,manta:1.7,crab:1.6,tejon:1.9,mamut:2.6,juggernaut:2.8,crucero:3.5};let giroM=0;
+const DUR={abejita:1,bote:.9,colibri:1.1,manta:1.7,crab:1.6,tejon:1.9,mamut:2.6,juggernaut:2.8,crucero:3.5};let giroM=0;
 function secuencia(si,hz,thz,vm,peso){const D=DUR[nave]||1.6,clic=(t,f=2400)=>voz({f0:f,f1:f*.6,d:.04,v:.12,t:'square',espera:t}),
  aire_=(f0,f1,d,v,t=0,at=.05)=>voz({f0,f1,d,v,ruido:'bandpass',q:2,espera:t,at}),ton=(f0,f1,d,v,t=0,o='sawtooth',at=.05)=>voz({f0,f1,d,v,t:o,espera:t,at});
  if(['bote','colibri','manta'].includes(nave)){ /* ligeras: relés, turbina que sube y chispazo */

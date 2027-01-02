@@ -385,10 +385,13 @@ FLOTA.bote={name:'BOTE',rol:'Cápsula monoplaza con cúpula de cristal y un prop
 FLOTA.crucero={name:'CRUCERO ÉGIDA',rol:'Crucero de batalla con hangar: pulsa N para lanzar una nave pequeña',marca:'Bastión Naval',clase:'Capital',esc:3.5,cam:5.5,giro:.35,vel:.55,cap:600,drill:1.6,dmg:.15,
  noz:[[-18,2],[18,2],[-18,-3],[18,-3]].map(([x,y])=>[x/3.5,y/3.5,-61/3.5]),armas:[[0,10.4,10],[0,10.4,25],[-7,10.4,-2],[7,10.4,-2]].map(p=>p.map(v=>v/3.5)),bx:1.5,bz:14,hb:8,hacer:cuerpoCrucero,patas:patasCrucero,
  mini:dibujo('<path d="M152 50L116 40H62L52 34H22V58H60L112 60Z" fill="#8b939e"/><path d="M36 34V20H58L64 34Z" fill="#4a525f"/><path d="M44 25h16v3H44Z" fill="#5fd8ff"/><path d="M38 46h42v7H38Z" fill="#ffd9a0"/><path d="M22 40L8 36V56L22 52Z" fill="#5fd8ff"/>')};
+FLOTA.abejita={name:'ABEJITA',rol:'Exploración, reconocimiento y apoyo ligero: ágil y pequeña',marca:'Chatarra Unida',clase:'Ligera',esc:1/.6,cam:.75,giro:1.4,vel:1.4,cap:-32,drill:.6,dmg:1.3,
+ noz:[[-.35,-.05,-1.8],[.35,-.05,-1.8],[-2.05,.57,-.62],[2.05,.57,-.62],[-1.9,-.57,-.77],[1.9,-.57,-.77]].map(p=>p.map(v=>v*.6)),tam:[1,1,.6,.6,.6,.6],bx:1.6,bz:1.6,mini:'assets/miniaturas/abejita.jpg'};
 /* roles: minería y armamento de cada nave */
 const arma=(tipo,dano,cad,puntos)=>({armas:puntos,tipo,dano,cad});
 for(const[k,o]of Object.entries({
  bote:{mina:false,rol:'Exploradora: sin armas ni minería'},
+ abejita:{mina:false,rol:'Exploración, reconocimiento y apoyo ligero',...arma('ligera',.06,.18,[[-.59,-.46,1.99],[.59,-.46,1.99]].map(p=>p.map(v=>v*.6)))},
  colibri:{mina:false,vel:2.4,rol:'Hipersónica: viaje rápido y armas ligeras',...arma('ligera',.07,.16,[[-2.2,0,1],[2.2,0,1]])},
  manta:{mina:false,rol:'Bombardero ligero: bombas torpedo',...arma('torpedo',.9,1.1,[[0,-.9,.5]])},
  crab:{mina:true,rol:'Multipropósito: mina, recolecta, dos cañones ligeros y blaster superior',...arma('ligera',.08,.2,[[-.9,0,4],[.9,0,4]]),blaster:[0,1.7,2]},
@@ -435,7 +438,7 @@ function posarCubierta(m,id){setTimeout(()=>{if(id!==turno||!sentado)return;ship
     const o=p.clone().add(new THREE.Vector3(0,1.05,0));if(lanza(p.clone().add(new THREE.Vector3(0,.08,0)),new THREE.Vector3(0,1,0),2).length)continue;
     const vista=[-.3,0,.3].reduce((s,a)=>{const g=lanza(o,new THREE.Vector3(Math.sin(a),0,Math.cos(a)),16)[0];return s+(g?g.distance:16)},0),n=vista+p.y*.6-Math.abs(x);if(n>nota){nota=n;mejor=p}}}
   if(mejor){window.__cubierta=mejor.clone();sentado.position.copy(mejor).add(new THREE.Vector3(0,.55,0))}},600)}
-async function rediseno(m,key,id){const R_=key==='corsario'||key==='crab'?null:BL[key];blPiloto=null;window.__cubierta=null;if(key==='crab'){const e=.6*T.esc;if(sentado)sentado.position.set(0,0.951*e-.92,3.027*e-.08);return}if(key==='corsario'){posarCubierta(m,id);return}if(sentado)sentado.position.set(0,-.58,.75);if(!R_)return;
+async function rediseno(m,key,id){if(key==='abejita'){blPiloto=null;window.__cubierta=null;return}const R_=key==='corsario'||key==='crab'?null:BL[key];blPiloto=null;window.__cubierta=null;if(key==='crab'){const e=.6*T.esc;if(sentado)sentado.position.set(0,0.951*e-.92,3.027*e-.08);return}if(key==='corsario'){posarCubierta(m,id);return}if(sentado)sentado.position.set(0,-.58,.75);if(!R_)return;
  const bin=await new Response(new Blob([(R_.d)]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();if(id!==turno)return;
  ship.updateMatrixWorld(true);const caja=new THREE.Box3(),inv=ship.matrixWorld.clone().invert(),viejas=[];m.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();caja.union(o.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(o.matrixWorld)));viejas.push(o)}});
  const c=caja.getCenter(new THREE.Vector3()),G=new THREE.Group(),e=m.scale.x;G.name='bl';G.scale.setScalar(1/e);G.position.copy(c).divideScalar(e);let at=0;
@@ -465,7 +468,7 @@ function montarYa(){const id=++turno,key=nave;
   hullB=T.hb||clamp(-local.min.y*.6*T.esc,.8,40);land=null;for(const x of document.querySelectorAll('.fuego'))x.style.display=T.armas?'':'none';hullMesh=m;makeLegs();
   rediseno(m,key,id).catch(e=>say('No se pudo cargar el rediseño.')).finally(()=>setTimeout(()=>{if(id!==turno)return;try{R.compile(S,cam)}catch(e){}setTimeout(()=>__cargaNave(false),250)},30));
   mixer=new THREE.AnimationMixer(m);clips=g.animations.map(c=>{const a=mixer.clipAction(c);a.play();a.paused=true;return{a,d:c.duration}});
-  flames.forEach((f,i)=>{const hay=i<T.noz.length;for(const o of[f,f.userData.noz,f.userData.core]){if(!hay){o.visible=false;continue}o.position.fromArray(T.noz[i]).multiplyScalar(T.esc);if(o!==f){o.scale.setScalar(T.esc*(T.tam?T.tam[i]||1:1));o.visible=i<T.noz.length&&!(T.tam&&i<5)}}});
+  flames.forEach((f,i)=>{const hay=i<T.noz.length;for(const o of[f,f.userData.noz,f.userData.core]){if(!hay){o.visible=false;continue}o.position.fromArray(T.noz[i]).multiplyScalar(T.esc);if(o!==f){o.scale.setScalar(T.esc*(T.tam?T.tam[i]||1:1));o.visible=i<T.noz.length&&!(T.tam&&i<(key==='abejita'?6:5))}}});
  };
   if(T.hacer)Promise.resolve().then(()=>listo({scene:T.hacer(),animations:[]}));else new THREE.GLTFLoader().parse((key==='crab'?CRAB:NAVES[key]).buffer,'',listo,e=>{__cargaNave(false);say('No se pudo cargar la nave.')})}
 const hangar=document.createElement('div');
@@ -900,7 +903,7 @@ function pieTick(dt){
 function tick(now){requestAnimationFrame(tick);for(const P of defs){const d=cam.position.distanceTo(P.pos)/P.r,k=P.casters[0].material.userData.kT;if(k)k.value=clamp((2.2-d)/.4,0,1);for(const m of P.props)m.visible=d<2.2}vida_tick(now/1000);const dt=Math.min((now-last)/1000,.05);last=now;const k=c=>!av.on&&(keys[c]||(c==='KeyW'&&jy<-.2)||(c==='KeyS'&&jy>.2&&window.MANDO!=='botones'))?1:0;
  const P=near();up.copy(ship.position).sub(P.pos).normalize();const alt=ship.position.distanceTo(P.pos)-nivel(P,up),inAtm=clamp(1-alt/(P.r*1.2),0,1);
  /* giro con inercia */
- const ag={colibri:1.3,bote:1.2,manta:1.15,crab:.95,tejon:.8,mamut:.55,juggernaut:.56,crucero:.45}[nave]||1,resp=clamp(6*ag*ag,1.5,7),fy={crucero:.85,juggernaut:.95,mamut:.85}[nave]||1;
+ const ag={abejita:1.2,colibri:1.3,bote:1.2,manta:1.15,crab:.95,tejon:.8,mamut:.55,juggernaut:.56,crucero:.45}[nave]||1,resp=clamp(6*ag*ag,1.5,7),fy={crucero:.85,juggernaut:.95,mamut:.85}[nave]||1;
  pr=damp(pr,(k('ArrowDown')-k('ArrowUp'))*-1.1*Math.pow(ag,.7),resp,dt);yr=damp(yr,(k('ArrowLeft')-k('ArrowRight'))*1.3*fy,resp,dt);rr=damp(rr,(k('KeyE')-k('KeyQ'))*1.6*Math.pow(ag,.7),resp,dt);
  if(ag<1){const tope=ag*ag*900*dt;mx=clamp(mx*ag,-tope,tope);my=clamp(my*ag,-tope,tope)}
  

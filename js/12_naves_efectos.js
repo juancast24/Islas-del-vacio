@@ -48,9 +48,9 @@ function alternaCabina(){if(av.on)return say('Sube a una nave para ver su cabina
 bot.onclick=alternaCabina;addEventListener('keydown',e=>{if(e.code==='KeyB'&&!e.repeat&&!av.on)alternaCabina()});
 /* cabina física: construida dentro de cada nave, detrás de su propio parabrisas */
 /* caja del vidrio [medio ancho, y abajo, y arriba, z atrás, z delante] en unidades del modelo */
-const VIDRIO={crab:[1.05,-.05,1.25,1.9,4.35],manta:[.95,.12,1.17,.3,5.3],tejon:[1.07,.1,1.6,2.6,6.3],colibri:[.6,.22,1.21,.6,5.4],mamut:[1.25,.95,2.52,3.5,6.15],
+const VIDRIO={abejita:[.63,0,.73,-.24,1.65],crab:[1.05,-.05,1.25,1.9,4.35],manta:[.95,.12,1.17,.3,5.3],tejon:[1.07,.1,1.6,2.6,6.3],colibri:[.6,.22,1.21,.6,5.4],mamut:[1.25,.95,2.52,3.5,6.15],
  juggernaut:[1.6,3.6,5.7,-8.4,-4.5],bote:[.68,-.55,.68,.3,1.34],crucero:[3.6,12.6,16.4,-27,-20.3]};
-const TONO={crab:0xc0261c,juggernaut:0x8c1a14,manta:0x2f86c0,tejon:0x6a8a2a,colibri:0x2860d0,mamut:0xd9a01f,bote:0xd97a1f,crucero:0x8fa0b8,corsario:0x8a6a2a};
+const TONO={abejita:0xe8a400,crab:0xc0261c,juggernaut:0x8c1a14,manta:0x2f86c0,tejon:0x6a8a2a,colibri:0x2860d0,mamut:0xd9a01f,bote:0xd97a1f,crucero:0x8fa0b8,corsario:0x8a6a2a};
 let cabN=null,mandos=[],cabModelo=null,ocultosVidrio=[],lados=[];const ojoN=V(),FUERA=V();
 const std3=(c,x={})=>new T3.MeshStandardMaterial({color:new T3.Color(c).convertSRGBToLinear(),roughness:.65,metalness:.25,...x});
 function armar(){if(cabN)ship.remove(cabN);cabN=new T3.Group();ship.add(cabN);cabModelo=modelo;
