@@ -29,8 +29,23 @@ async function modelo(G){try{
  for(const c of JSON.parse(new TextDecoder().decode(col)))cajas.push(c);
  new T.GLTFLoader().parse(glb.slice().buffer,'',g=>{g.scene.traverse(o=>{if(o.name.startsWith('anim_'))anim[o.name]=o;if(o.isMesh)o.material.metalness=Math.min(o.material.metalness,.45)});G.add(g.scene)},fallo)
 }catch(e){fallo(e)}}
+/* domo presurizado: cúpula geodésica arriba y casco de cierre abajo */
+const DOMO={r:240,alto:140,bajo:45,y:-7};
+function domo(G){const vidrioD=new T.MeshStandardMaterial({color:0x9fdcff,transparent:true,opacity:.07,roughness:.1,metalness:.1,emissive:0x2a5a78,side:T.DoubleSide,depthWrite:false});
+ const geo=new T.IcosahedronGeometry(1,3),p=geo.attributes.position,caras=[],aristas=new Map(),v=i=>new T.Vector3().fromBufferAttribute(p,i);
+ for(let i=0;i<p.count;i+=3){const t=[v(i),v(i+1),v(i+2)];if(t[0].y+t[1].y+t[2].y<=0)continue;for(const q of t)q.y=Math.max(0,q.y);caras.push(t)}
+ for(const[s,alto]of[[1,DOMO.alto],[-1,DOMO.bajo]]){const pos=[];
+  for(const t of caras){const q=t.map(a=>new T.Vector3(a.x*DOMO.r,DOMO.y+s*a.y*alto,a.z*DOMO.r));for(const a of q)pos.push(a.x,a.y,a.z);
+   for(let i=0;i<3;i++){const a=q[i],b=q[(i+1)%3],k=[a,b].map(c=>c.toArray().map(Math.round).join()).sort().join('|');aristas.set(k,[a,b])}}
+  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();G.add(new T.Mesh(g,vidrioD))}
+ /* costillas: una barra por arista, en una sola llamada de dibujo */
+ const barras=new T.InstancedMesh(new T.CylinderGeometry(.55,.55,1,5),metal,aristas.size),o=new T.Object3D(),Y=new T.Vector3(0,1,0);let n=0;
+ for(const[a,b]of aristas.values()){const d=b.clone().sub(a);o.position.copy(a).add(b).multiplyScalar(.5);o.scale.set(1,d.length(),1);o.quaternion.setFromUnitVectors(Y,d.normalize());o.updateMatrix();barras.setMatrixAt(n++,o.matrix)}
+ barras.frustumCulled=false;G.add(barras);
+ for(const[radio,m]of[[3,metal],[.8,luzM]]){const a=new T.Mesh(new T.TorusGeometry(DOMO.r,radio,6,96),m);a.rotation.x=Math.PI/2;a.position.y=DOMO.y+(m===luzM?3.5:0);G.add(a)}}
+const dentroDomo=l=>{const y=l.y-DOMO.y,h=y>0?DOMO.alto:DOMO.bajo;return(l.x*l.x+l.z*l.z)/(DOMO.r*DOMO.r)+y*y/(h*h)<1};
 function construir(){
- modelo(M);
+ domo(M);modelo(M);
  for(const[t,x,y,z]of[['PLAZA CENTRAL',0,18,0],['CENTRO DE MANDO',0,23,-135],['COMUNICACIONES',93,46,-135],['TALLER',0,23,135],['HANGAR A',135,36,36],['HANGAR B',-135,36,36]])cartel(t,x,y,z)}
 /* mecánicas: centrífugas, paneles, radar, brazo y compuertas */
 function mover(l,t,dt){const A=anim,gira=(n,eje,v)=>{if(A[n])A[n].rotation[eje]=v};
@@ -54,7 +69,9 @@ window.__atracarNova=()=>{const e=est();if(!e||av.on)return false;const l=local(
 let antesT=performance.now();
 (function fisica(){requestAnimationFrame(fisica);const ahora=performance.now(),dt=Math.min((ahora-antesT)/1000,.05);antesT=ahora;
  if(!M&&extras[3]){const e=extras[3].est[0];M=e.G;M.userData.base=1;construir();window.__megaPos=e.G.position}
- const e=est();if(!e)return;
+ const e=est();window.__domo=!!e&&dentroDomo(local(av.on?av.pos:ship.position));
+ if(window.__domo!==!!fisica.antes){fisica.antes=window.__domo;say(window.__domo?'Esclusa del domo: atmósfera respirable.':'Saliendo del domo: sin atmósfera.')}
+ if(!e)return;
  mover(local(av.on?av.pos:ship.position),ahora/1000,dt);
  if(av.on){const l=local(av.pos);if(chocar(l,.7,2.2,1.1))av.pos.copy(l.add(e.G.position));return}
  const l=local(ship.position);
