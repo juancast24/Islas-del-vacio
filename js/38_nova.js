@@ -20,25 +20,19 @@ const sala=(x,z,w,d,alto,puertas,nombre)=>{suelo(x,z,w,d);for(const[l,px,pz,larg
   const p=puertas.includes(l);pared(px,pz,largo,alto-4,eje,p);if(eje)caja(px,alto-2,pz,1,4,largo,vidrio);else caja(px,alto-2,pz,largo,4,1,vidrio)}
  caja(x,alto+1,z,w+2,2,d+2);cartel(nombre,x,alto+5,z)};
 const consola=(x,z,w,d)=>{caja(x,1,z,w,2,d,rojo);pon(M,new T.BoxGeometry(w*.8,1.2,.3),luzM,x,3,z)};
+const anim={};
 function construir(){
- /* plaza central de atraque */
- suelo(0,0,100,100);cartel('PLAZA CENTRAL',0,18,0);for(const x of[-46,46])for(const z of[-46,46]){caja(x,7,z,4,14,4);pon(M,new T.SphereGeometry(1.5,8,6),luzM,x,15,z)}
- /* pasillos cerrados al norte y al sur */
- for(const s of[-1,1]){suelo(0,s*80,14,60);for(const x of[-7,7]){caja(x,2,s*80,1,4,60);caja(x,7,s*80,.5,6,60,vidrio)}caja(0,11,s*80,16,2,60)}
- /* puentes abiertos con barandas al este y al oeste */
- for(const s of[-1,1]){suelo(s*75,0,50,14);for(const z of[-7,7]){caja(s*75,1,z,50,2,.6);for(let x=55;x<=95;x+=20)caja(s*x,6,z,1,12,1)}}
- sala(0,-135,60,50,18,'SE','CENTRO DE MANDO');consola(0,-152,26,5);consola(-20,-135,5,14);consola(20,-145,5,10);caja(0,1,-130,10,2,10,metal);pon(M,new T.SphereGeometry(4,14,10),vidrio,0,6,-130);
- suelo(49,-135,38,12);for(const z of[-141,-129])caja(49,1,z,38,2,.6);
- sala(93,-135,50,40,14,'O','COMUNICACIONES');consola(112,-135,4,24);consola(93,-152,20,4);
- caja(93,32,-135,3,34,3);for(const y of[30,40,48])pon(M,new T.BoxGeometry(18,.8,.8),metal,93,y,-135);pon(M,new T.SphereGeometry(12,20,10,0,6.283,0,1.1),panel,108,26,-150).rotation.x=2.4;
- sala(0,135,60,50,18,'N','TALLER');for(const x of[-22,22])for(const z of[125,148])consola(x,z,8,5);caja(0,1.5,145,14,3,20,panel);caja(0,14,145,50,1.5,2,rojo);
- /* hangares: frente sur abierto para entrar con la nave */
- for(const[s,nombre]of[[1,'HANGAR A'],[-1,'HANGAR B']]){const x=s*135;suelo(x,0,70,70);pared(x,-35,70,26,0,false);pared(x-s*35,0,70,26,1,true);pared(x+s*35,0,70,26,1,false);
-  caja(x,27,0,72,2,72);cartel(nombre,x,32,36);for(const dx of[-34,34])pon(M,new T.BoxGeometry(1,26,1),luzM,x+dx,13,35);for(const dz of[-22,-10])caja(x+s*28,2,dz,6,4,6,panel)}
- /* estructura inferior */
- for(let i=0;i<6;i++)pon(M,new T.CylinderGeometry(40-i*5,46-i*5,22,12),i%3===1?rojo:metal,0,-16-i*23,0);
- for(const[x,z,w,d]of[[0,0,270,8],[0,0,8,270]])pon(M,new T.BoxGeometry(w,6,d),metal,x,-12,z);
- for(const s of[-1,1])for(let i=0;i<3;i++)pon(M,new T.BoxGeometry(24,1,90),panel,s*(70+i*34),-22,-60)}
+ for(const c of JSON.parse(new TextDecoder().decode(ASSET.estacion_col)))cajas.push(c);
+ new T.GLTFLoader().parse(ASSET.estacion.slice().buffer,'',g=>{g.scene.traverse(o=>{if(o.name.startsWith('anim_'))anim[o.name]=o;if(o.isMesh)o.material.metalness=Math.min(o.material.metalness,.45)});M.add(g.scene)});
+ for(const[t,x,y,z]of[['PLAZA CENTRAL',0,18,0],['CENTRO DE MANDO',0,23,-135],['COMUNICACIONES',93,46,-135],['TALLER',0,23,135],['HANGAR A',135,36,36],['HANGAR B',-135,36,36]])cartel(t,x,y,z)}
+/* mecánicas: centrífugas, paneles, radar, brazo y compuertas */
+function mover(l,t,dt){const A=anim,gira=(n,eje,v)=>{if(A[n])A[n].rotation[eje]=v};
+ gira('anim_centrifuga','y',t*.35);gira('anim_radar','y',t*.6);
+ for(const n of['E','O'])gira('anim_solar_'+n,'x',Math.sin(t*.05)*.6);
+ gira('anim_brazo_base','y',Math.sin(t*.25)*1.1);gira('anim_brazo_codo','x',Math.sin(t*.4)*.5);
+ for(const[n,x]of[['A',135],['B',-135]]){const abrir=Math.hypot(l.x-x,l.z-35)<110||(Math.abs(l.x-x)<35&&Math.abs(l.z)<40);
+  for(const[h,s]of[['I',-1],['D',1]]){const o=A['anim_puerta_'+n+'_'+h];if(!o)continue;if(o.userData.x0===undefined)o.userData.x0=o.position.x;
+   const meta=o.userData.x0+(abrir?s*33:0);o.position.x+=Math.sign(meta-o.position.x)*Math.min(Math.abs(meta-o.position.x),14*dt)}}}
 const est=()=>actual===3&&dentro&&extras[3]&&M?extras[3].est[0]:null;
 const local=p=>p.clone().sub(extras[3].est[0].G.position);
 const bajo=(l,margen)=>{let t=null;for(const[x,y,z,w,h,d]of cajas)if(Math.abs(l.x-x)<w/2&&Math.abs(l.z-z)<d/2){const a=y+h/2;if(a<=l.y+margen&&(t===null||a>t))t=a}return t};
@@ -54,6 +48,7 @@ let antesT=performance.now();
 (function fisica(){requestAnimationFrame(fisica);const ahora=performance.now(),dt=Math.min((ahora-antesT)/1000,.05);antesT=ahora;
  if(!M&&extras[3]){const e=extras[3].est[0];M=e.G;M.userData.base=1;construir();window.__megaPos=e.G.position}
  const e=est();if(!e)return;
+ mover(local(av.on?av.pos:ship.position),ahora/1000,dt);
  if(av.on){const l=local(av.pos);if(chocar(l,.7,2.2,1.1))av.pos.copy(l.add(e.G.position));return}
  const l=local(ship.position);
  if(land){if(land.body===e.G)fuel=Math.min(100,fuel+25*dt),hull=Math.min(100,hull+15*dt);return}

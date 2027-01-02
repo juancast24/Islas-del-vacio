@@ -1,4 +1,6 @@
 const MANIFIESTO={
+ "estacion": "assets/estaciones/megaestacion.glb",
+ "estacion_col": "assets/estaciones/megaestacion.json",
  "CRAB": "assets/naves/crab.glb",
  "PILOTO": "assets/pilotos/dino.glb",
  "PILOTO_VIEJO": "assets/pilotos/astronauta_clasico.glb",
