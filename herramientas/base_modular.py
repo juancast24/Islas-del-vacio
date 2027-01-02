@@ -41,5 +41,11 @@ for x in(-5,5):
 for i in range(3):box(T,nar if i%2 else casco,(10,-3+i*3,1),(2,2,2))
 C=nodo('anim_tal',T)
 box(C,nar,(0,0,5.6),(1.2,14,.35));cil(C,osc,(0,2,4.4),.12,2.2,8);box(C,casco,(0,2,3.2),(1,1,.4))
+R=nodo('mod_tor');isla(R);cil(R,casco,(0,0,1.5),4,3,8);cil(R,nar,(0,0,3.1),4.2,.3,8)
+H=nodo('anim_tor',R)
+box(H,casco,(0,0,4.4),(4,3.6,2));box(H,osc,(-2.2,0,4.4),(1,3,1.4));box(H,luz,(2.05,0,5),(.1,1.6,.3))
+N=nodo('anim_canon',H);N.location=(0,0,4.4)
+for s in(-1,1):
+    box(N,osc,(4,s*1.1,0),(5,.5,.5));box(N,nar,(6.6,s*1.1,0),(.5,.7,.7));box(N,casco,(1.6,s*2,0),(2.4,.5,1.2))
 bpy.ops.export_scene.gltf(filepath=sys.argv[1],export_yup=True,export_animations=False)
 bpy.ops.wm.save_as_mainfile(filepath=sys.argv[2],compress=True)
