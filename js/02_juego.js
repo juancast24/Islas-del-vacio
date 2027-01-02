@@ -730,7 +730,7 @@ function orbitarPlaneta(P,i,dt){const n=P.name;const es=extras[actual]&&i>0&&ext
  const da=(ang[n]||0)-(P.ap||0);if(!da)return;P.ap=ang[n]||0;const d=P.pos.clone().sub(SOL).applyAxisAngle(V(0,1,0),da).add(SOL).sub(P.pos);
  if(i===0){for(const k of rocks)if(k.w.distanceTo(P.pos)<P.r*3){k.w.add(d);k.m.position.add(d)}if(actual===0)belt.add(d)}
  P.pos.add(d);P.root.position.add(d);P.base.add(d);for(const k of nodes)if(k.P===P)k.w.add(d)}
-function astros(dt,actualP){edad+=dt;carga=Math.min(100,carga+dt/3);const t=edad,TAU=2*Math.PI,H=TAU*t/1440-.6,lat=.6;let texto='';
+function astros(dt,actualP){edad+=dt;carga=Math.min(100,carga+dt/3);const t=window.__multi?(Date.now()/1000)%72000:edad,TAU=2*Math.PI,H=TAU*t/1440-.6,lat=.6;let texto='';
  const A=V(0,Math.sin(lat),-Math.cos(lat)),M=V(0,Math.cos(lat),Math.sin(lat)),E=V(1,0,0);
  if(dentro){defs.forEach((P,i)=>orbitarPlaneta(P,i,dt));const X=extras[actual];if(X)X.est.forEach((e,j)=>{if(e.propia)return;const P=defs[j+1],a=ang[P.name]||0,da=a-(e.ap||0);if(da){e.ap=a;e.G.position.sub(SOL).applyAxisAngle(V(0,1,0),da).add(SOL)}})}
  defs.forEach((P,i)=>{const h=H+i*1.3,incl=.18+.05*(i%4)+.009*Math.sin(TAU*t/1800),prec=TAU*t/36000+i;
