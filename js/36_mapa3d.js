@@ -60,6 +60,7 @@ function vivo(){for(let i=O.length-1;i>=0;i--)if(O[i].vivo){if(sel===O[i])sel={c
  const pon=(tipo,n,k,p,col,extra)=>{const o={tipo,n,k,p,r:0,col,extra,vivo:1};O.push(o);if(sel&&sel.clave===n)sel=o};
  bs.forEach((b,i)=>{let p=b.g,en='en el espacio';if(b.tipo==='suelo'){const P=O.find(o=>o.tipo==='Planeta'&&o.n===b.p);if(!P)return;p=add(P.p,mul(b.u,b.r));en='en '+b.p}
   if(p)pon('Base','Mi base '+(i+1),b.s,p,'#4dffb0','Construida '+en)});
+ (window.__companeros||[]).forEach(p=>{let k=0,m=1e18;C.forEach((c,i)=>{const d=Math.hypot(p.p[0]-c[0],p.p[1]-c[1],p.p[2]-c[2]);if(d<m){m=d;k=i}});pon('Tú','👥 '+p.nombre,k,p.p.slice(),'#ffd27a','Compañero de grupo')});
  pon('Tú','Tú',actual,add([ship.position.x,ship.position.y,ship.position.z],C[actual]),'#ffffff','Tu posición ahora')}
 function dibuja(){pend=0;vivo();x.clearRect(0,0,W,H);cajas=[];x.lineWidth=1;
  if(verPolvo&&d>15000)nubes();
