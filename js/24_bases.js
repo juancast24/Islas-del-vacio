@@ -58,7 +58,7 @@ let antesB=performance.now();
   if(land){if(land.body===b.G)fuel=Math.min(100,fuel+25*dt),hull=Math.min(100,hull+15*dt);continue}
   if(l.length()>90||l.y<-2)continue;if(Math.abs(speed)>45)speed*=.95;vy=0;pull.set(0,0,0);
   if(keys.Space)ship.position.y+=20*dt;else if(!keys.KeyW&&Math.hypot(l.x,l.z)<24&&l.y>clear)ship.position.y-=Math.min(12*dt,l.y-clear);
-  if(Math.abs(speed)<20){const q=new T3.Quaternion().setFromUnitVectors(V(0,1,0).applyQuaternion(ship.quaternion),V(0,1,0));ship.quaternion.premultiply(new T3.Quaternion().slerp(q,1-Math.exp(-1.5*dt)))}}})();
+  {const q=new T3.Quaternion().setFromUnitVectors(V(0,1,0).applyQuaternion(ship.quaternion),V(0,1,0));ship.quaternion.premultiply(new T3.Quaternion().slerp(q,1-Math.exp(-3*dt)))}}})();
 function choqueNave(b){if(land||av.on||!b.G.visible)return;const l=aLocal(b,ship.position),m=Math.max(2.5,Math.min(clear,8)),antes=l.clone();
  const fuera=(cx,cz,R,y0,y1)=>{const dx=l.x-cx,dz=l.z-cz,h=Math.hypot(dx,dz);if(h<R+m&&l.y>y0&&l.y<y1){if(y1-l.y<R+m-h)l.y=y1;else{const k=(R+m)/Math.max(h,.1);l.x=cx+dx*k;l.z=cz+dz*k}}};
  if(b.d.tipo==='suelo')fuera(0,0,7,-8,9);

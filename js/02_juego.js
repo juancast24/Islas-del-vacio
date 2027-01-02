@@ -732,7 +732,7 @@ function orbitarPlaneta(P,i,dt){const n=P.name;const es=extras[actual]&&i>0&&ext
  P.pos.add(d);P.root.position.add(d);P.base.add(d);for(const k of nodes)if(k.P===P)k.w.add(d)}
 function astros(dt,actualP){edad+=dt;carga=Math.min(100,carga+dt/3);const t=edad,TAU=2*Math.PI,H=TAU*t/1440-.6,lat=.6;let texto='';
  const A=V(0,Math.sin(lat),-Math.cos(lat)),M=V(0,Math.cos(lat),Math.sin(lat)),E=V(1,0,0);
- if(dentro){defs.forEach((P,i)=>orbitarPlaneta(P,i,dt));const X=extras[actual];if(X)X.est.forEach((e,j)=>{const P=defs[j+1],a=ang[P.name]||0,da=a-(e.ap||0);if(da){e.ap=a;e.G.position.sub(SOL).applyAxisAngle(V(0,1,0),da).add(SOL)}})}
+ if(dentro){defs.forEach((P,i)=>orbitarPlaneta(P,i,dt));const X=extras[actual];if(X)X.est.forEach((e,j)=>{if(e.propia)return;const P=defs[j+1],a=ang[P.name]||0,da=a-(e.ap||0);if(da){e.ap=a;e.G.position.sub(SOL).applyAxisAngle(V(0,1,0),da).add(SOL)}})}
  defs.forEach((P,i)=>{const h=H+i*1.3,incl=.18+.05*(i%4)+.009*Math.sin(TAU*t/1800),prec=TAU*t/36000+i;
   const real=SOL.clone().sub(P.pos).normalize(),eje=V(Math.sin(incl)*Math.cos(prec),Math.cos(incl),Math.sin(incl)*Math.sin(prec)),dec=Math.asin(eje.dot(real));
   P.sunDir.copy(real);if(P!==actualP)return;
@@ -788,8 +788,8 @@ document.head.insertAdjacentHTML('beforeend','<style>#pie{display:none;position:
 const puedeEVA=()=>{if(land)return !!land.body&&land.t>=1;const P=near();return Math.abs(speed)<12&&ship.position.distanceTo(P.pos)-P.r>P.r*.6};
 const palpa=new THREE.Raycaster();
 function superficie(n,u){if(av.roca===n)n.m.quaternion.copy(av.rocaQ);n.m.updateMatrixWorld(true);palpa.set(n.w.clone().addScaledVector(u,n.r*3),u.clone().negate());const t=palpa.intersectObject(n.m,false)[0];return t?n.r*3-t.distance:n.r}
-function soporte(p){const Y=V(0,1,0);const mb=window.__soporteBase&&__soporteBase(p);if(mb)return mb;
- for(const[c,e]of activas()){const l=p.clone().sub(c);if(Math.hypot(l.x,l.z)<100&&l.y>-3&&l.y<45)return{u:Y,h:l.y,g:8,nombre:e.nombre}}
+function soporte(p){const Y=V(0,1,0);const mn=window.__soporteNova&&__soporteNova(p);if(mn)return mn;const mb=window.__soporteBase&&__soporteBase(p);if(mb)return mb;
+ for(const[c,e]of activas()){if(e.propia)continue;const l=p.clone().sub(c);if(Math.hypot(l.x,l.z)<100&&l.y>-3&&l.y<45)return{u:Y,h:l.y,g:8,nombre:e.nombre}}
  if(madre){const B=madre.obj,l=p.clone().sub(B.position).applyQuaternion(B.quaternion.clone().invert());if(Math.abs(l.x)<12&&Math.abs(l.z)<14&&l.y>-4.5&&l.y<6)return{u:Y.applyQuaternion(B.quaternion),h:l.y+4,g:8,nombre:'Hangar'}}
  let mejor=null;for(const n of rocks){if(!(n.hp>0))continue;const d=p.distanceTo(n.w);if(d>n.r*1.5+9)continue;const u=p.clone().sub(n.w).divideScalar(d||1),h=d-superficie(n,u);if(!mejor||h<mejor.h)mejor={u,h,g:4,nombre:'Asteroide',roca:n}}
  return mejor}
@@ -1054,7 +1054,8 @@ setInterval(botonesNave,250);
 const planeta=(e,name,pos,r,seed,x)=>({e,name,pos,r,seed,x}),sitio=[V(0,-1500,0),V(-5600,1100,6400),V(6800,-900,-5200)];
 const SISTEMAS=[{nombre:'Sistema Solar',luz:0xfff0dd},
  {nombre:'Sistema Ámbar',luz:0xffc890,roca:0x8a5a40,plan:[planeta(5,'Oasis',sitio[0],1400,301,{rio:true,low:0x7a8a3a,sky:0xf0b878}),planeta(1,'Cobria',sitio[1],1150,417,{low:0x3a2030,mid:0x7a3448,high:0xb86a5a,sky:0xd88a90}),planeta(3,'Brasa',sitio[2],950,523,{})]},
- {nombre:'Sistema Boreal',luz:0xcfe0ff,roca:0x56667a,plan:[planeta(0,'Aurelia',sitio[0],1400,641,{low:0x2f7a6a,mid:0x2a6a5a,tree:0x1f4a55,sky:0x7ad0d8}),planeta(2,'Cristalia',sitio[1],1100,757,{sky:0xc0a8ff,mid:0xb0a8e0}),planeta(6,'Marea',sitio[2],1300,863,{sky:0x70b0d8})]}];
+ {nombre:'Sistema Boreal',luz:0xcfe0ff,roca:0x56667a,plan:[planeta(0,'Aurelia',sitio[0],1400,641,{low:0x2f7a6a,mid:0x2a6a5a,tree:0x1f4a55,sky:0x7ad0d8}),planeta(2,'Cristalia',sitio[1],1100,757,{sky:0xc0a8ff,mid:0xb0a8e0}),planeta(6,'Marea',sitio[2],1300,863,{sky:0x70b0d8})]},
+ {nombre:'Sistema Nova',luz:0xbfdcff,roca:0x5a6a8a,plan:[planeta(2,'Nova Menor',V(0,-9000,-12000),600,977,{})]}];
 let actual=0;const hechos=[];
 const plantillas=defs.slice();
 function guardar(){hechos[actual]={p:defs.slice(),m:moons.slice(),r:rocks.slice(),n:nodes.slice()}}
@@ -1066,13 +1067,13 @@ function crear(k){const c=SISTEMAS[k];defs.length=moons.length=rocks.length=node
  for(let j=0;j<40;j++){const r=5+Math.random()*9,rich=j%4===0,m=piedra(r,rich?0x9a5ac0:c.roca,j),w=belt.clone().add(V(Math.random()-.5,(Math.random()-.5)*.35,Math.random()-.5).multiplyScalar(650*Math.min(j,1)));
   m.position.copy(w);S.add(m);const n={m,w,hp:1,r,rock:true,rich,rad:d=>r*(.75+noise(d.x*r*.2+j,d.y*r*.2,d.z*r*.2)*.5)};rocks.push(n);nodes.push(n)}}
 /* navegacion entre sistemas: el cargado siempre queda en el origen */
-const CENTROS=[V(0,0,0),V(220000,10000,-60000),V(60000,-15000,-230000)],ENTRA=78000,SALE=86000,CRUCERO=52000;
+const CENTROS=[V(0,0,0),V(220000,10000,-60000),V(60000,-15000,-230000),V(-180000,20000,90000)],ENTRA=78000,SALE=86000,CRUCERO=52000;
 const solar=S.children.filter(o=>o.position.distanceTo(SOL)<1);
 let dentro=true,cargando=false,destino=1,crucero=0;
 const salto=document.createElement('button');salto.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20;padding:8px 14px;border:1px solid #7fc8ff;border-radius:6px;background:#0a1626cc;color:#eaf4ff;font:13px sans-serif';document.body.append(salto);
 const rumbo=document.createElement('div');rumbo.style.cssText='position:fixed;transform:translate(-50%,-50%);color:#7fc8ff;font:12px sans-serif;text-align:center;pointer-events:none';document.body.append(rumbo);
 const rotulo=()=>salto.textContent='Ir: '+SISTEMAS[destino].nombre.replace('Sistema ','');rotulo();
-function fijar(){destino=(destino+1)%3;if(dentro&&destino===actual)destino=(destino+1)%3;rotulo()}
+function fijar(){destino=(destino+1)%SISTEMAS.length;if(dentro&&destino===actual)destino=(destino+1)%SISTEMAS.length;rotulo()}
 salto.onclick=()=>{fijar();salto.blur()};addEventListener('keydown',e=>{if(e.code==='KeyJ'&&!e.repeat)fijar()});
 function descargar(){guardar();for(const p of defs){S.remove(p.root);p.tag.style.display='none'}for(const M of moons)S.remove(M.m);for(const n of rocks)S.remove(n.m);for(const o of solar)o.visible=false;dentro=false;pull.set(0,0,0);say('Espacio profundo.')}
 function cargar(k){const h=hechos[k];
@@ -1166,7 +1167,8 @@ function enjambre(pos,n,radio,color){const m=new THREE.InstancedMesh(guijarro,ma
  for(let i=0;i<n;i++){muneco.position.copy(azar(radio*2)).multiply(V(1,.35,1));muneco.rotation.set(i,i*2,0);muneco.scale.setScalar(1+Math.pow(Math.random(),3)*9);muneco.updateMatrix();m.setMatrixAt(i,muneco.matrix)}
  m.position.copy(pos);m.frustumCulled=false;return m}
 const extras=[];
-function poblar(k){if(extras[k])return;const G=new THREE.Group(),est=[],color=SISTEMAS[k].roca||0x77706a,sobre=(j,f)=>defs[j].pos.clone().add(V(.3,.95,.1).multiplyScalar(defs[j].r*f));
+function poblar(k){if(extras[k])return;
+ if(k===3){const G=new THREE.Group(),e={propia:1,nombre:'Megaestación Nova',G:new THREE.Group(),aro:new THREE.Group(),luces:[]};G.add(e.G);S.add(G);extras[k]={G,est:[e]};return}const G=new THREE.Group(),est=[],color=SISTEMAS[k].roca||0x77706a,sobre=(j,f)=>defs[j].pos.clone().add(V(.3,.95,.1).multiplyScalar(defs[j].r*f));
  est.push(estacion(['Puerto Helios','Fragua Ámbar','Faro Boreal'][k],sobre(1,2.3)),estacion(['Muelle Ceres','Depósito 7','Atalaya'][k],sobre(2,2.1)));
  for(const e of est)G.add(e.G);
  for(const [a,b] of[[0,1],[1,2],[2,0]]){const c=defs[a].pos.clone().lerp(defs[b].pos,.5).add(V(0,900,0));G.add(enjambre(c,MOV?120:260,520,color));
@@ -1183,18 +1185,18 @@ const bruma=(()=>{const c=document.createElement('canvas');c.width=c.height=64;c
 let hondo=0,zumbido=null,antesA=performance.now();
 let gracia=0,ancla=false;const EJE=V(0,1,0);
 const activas=()=>{const l=[];if(dentro&&extras[actual])for(const e of extras[actual].est)l.push([e.G.position,e]);else for(const t of SITIOS)if(t.G.visible)l.push([t.G.position,t.e]);return l};
-function atracar(){if(window.__atracarBase&&__atracarBase())return true;if(madre&&enBahia(enLocal())){posar(enLocal(),0);say('Posándote en la bahía.');return true}for(const[c,e]of activas()){const l=ship.position.clone().sub(c);if(l.length()>260)continue;if(l.y<0){say('Sube por encima del muelle para aterrizar.');return true}
+function atracar(){if(window.__atracarNova&&__atracarNova())return true;if(window.__atracarBase&&__atracarBase())return true;if(madre&&enBahia(enLocal())){posar(enLocal(),0);say('Posándote en la bahía.');return true}for(const[c,e]of activas()){if(e.propia)continue;const l=ship.position.clone().sub(c);if(l.length()>260)continue;if(l.y<0){say('Sube por encima del muelle para aterrizar.');return true}
  if(Math.abs(speed)>60){say('Demasiado rápido para aterrizar.');return true}
  const h=Math.hypot(l.x,l.z),k=h>60?60/h:1,f=V(0,0,1).applyQuaternion(ship.quaternion);
  land={t:0,from:l,to:V(l.x*k,clear,l.z*k),q0:ship.quaternion.clone(),q1:new THREE.Quaternion().setFromAxisAngle(EJE,Math.atan2(f.x,f.z)),nor:V(0,1,0),body:e.G};pull.set(0,0,0);say('Atracando en '+e.nombre+'.');return true}return false}
-function servicio(c,e,dt){const l=ship.position.clone().sub(c),h=Math.hypot(l.x,l.z),en=l.length()<200&&l.y>-2,aqui=land&&land.body===e.G,u=e.escudo.material.uniforms;
+function servicio(c,e,dt){if(e.propia)return;const l=ship.position.clone().sub(c),h=Math.hypot(l.x,l.z),en=l.length()<200&&l.y>-2,aqui=land&&land.body===e.G,u=e.escudo.material.uniforms;
  u.t.value+=dt;u.f.value=damp(u.f.value,aqui?.15:en?.75:.3,3,dt);const paso=(performance.now()/90|0)%16;e.luces.forEach((o,i)=>o.scale.setScalar((i+paso)%8<2?2:1));
  if(en&&!e.dentro&&!aqui)say('Campo gravitatorio de '+e.nombre+': pulsa L para aterrizar.');e.dentro=en;
  if(aqui){fuel=Math.min(100,fuel+25*dt);hull=Math.min(100,hull+15*dt);return}
  if(land)return;
  if(en&&gracia<=0){if(Math.abs(speed)>45)speed=damp(speed,Math.sign(speed)*45,2.5,dt);vy=0;pull.set(0,0,0);
   if(keys.Space)ship.position.y+=20*dt;else if(!keys.KeyW)ship.position.y-=12*dt;
-  if(Math.abs(speed)<20){const q=new THREE.Quaternion().setFromUnitVectors(V(0,1,0).applyQuaternion(ship.quaternion),EJE);ship.quaternion.premultiply(new THREE.Quaternion().slerp(q,1-Math.exp(-1.5*dt)))}}
+  {const q=new THREE.Quaternion().setFromUnitVectors(V(0,1,0).applyQuaternion(ship.quaternion),EJE);ship.quaternion.premultiply(new THREE.Quaternion().slerp(q,1-Math.exp(-3*dt)))}}
  const y=ship.position.y-c.y;
  if(h<100&&y<clear&&y>-32){ship.position.y=c.y+(y>-14?clear:-32);vy=0}
  else if(h<36+clear&&y<=-32&&y>-150){const k=(36+clear)/Math.max(h,.1);ship.position.x=c.x+l.x*k;ship.position.z=c.z+l.z*k;speed*=.6}}

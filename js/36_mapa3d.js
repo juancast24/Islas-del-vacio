@@ -11,10 +11,11 @@ function crear(){
 
 const $=id=>document.getElementById(id),add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,k)=>a.map(v=>v*k),km=(a,b)=>(Math.hypot(...add(a,mul(b,-1)))/1000).toFixed(1)+' km';
 // Datos tomados del código del juego (Build 120). 1 unidad = 1 m
-const C=[[0,0,0],[220000,10000,-60000],[60000,-15000,-230000]],SIS=['Sistema Solar','Sistema Ámbar','Sistema Boreal'],S0=[0,-1500,0];
+const C=[[0,0,0],[220000,10000,-60000],[60000,-15000,-230000],[-180000,20000,90000]],SIS=['Sistema Solar','Sistema Ámbar','Sistema Boreal','Sistema Nova'],S0=[0,-1500,0];
 const sitio=[S0,[-5600,1100,6400],[6800,-900,-5200]],lejos=q=>add(add(mul(add(q,mul(S0,-1)),2.8),S0),[0,-560,0]);
 const PL=[[['Verdania',[0,-1500,0],1400,'#4f8a3c'],['Ferrox',[5200,900,6800],1100,'#a34e28'],['Glacia',[-6500,1500,4200],900,'#9cc4dc'],['Pyra',[11000,3000,-2000],1000,'#ff5a12','lava'],['Myca',[-4000,-800,-9000],1200,'#8d6ad0','esporas'],['Dunara',[-12500,-1000,-3000],1300,'#d9ae67','arena',1],['Abisal',[3000,-2500,14500],1500,'#2b78a8','tormenta']]];
 for(const s of[[['Oasis',1400,'#8a9a4a','arena',1],['Cobria',1150,'#9a4458'],['Brasa',950,'#ff5a12','lava']],[['Aurelia',1400,'#2f9a7a'],['Cristalia',1100,'#b0a8e0'],['Marea',1300,'#2b78a8','tormenta']]])PL.push(s.map((q,i)=>[q[0],lejos(sitio[i]),q[1]*1.4,q[2],q[3],q[4]]));
+PL.push([['Nova Menor',[0,-9560,-12000],840,'#9cc4dc']]);
 const O=[],orb=[],lista=[];
 const nuevo=(tipo,n,k,p,r,col,extra,ref)=>{const o={tipo,n,k,p:add(p,ref||C[k]),r,col,extra};O.push(o);return o};
 const luna=(k,P,n,r,d,a,t)=>{const c=add(P[1],C[k]);orb.push({c,d,t});nuevo('Luna',n,k,add(P[1],[Math.cos(a)*d,Math.sin(a)*d*t,Math.sin(a)*d]),r,'#b9b6ae','Orbita '+P[0])};
@@ -29,7 +30,8 @@ PL.forEach((ps,k)=>{
  [[0,1],[1,2],[2,0]].forEach(([a,b])=>nuevo('Asteroides','Cúmulo '+ps[a][0]+'–'+ps[b][0],k,add(mul(add(ps[a][1],ps[b][1]),.5),[0,900,0]),550,'#c48bff','Agrupación de asteroides'));
 });
 [[0,1,'Estación Umbral'],[1,2,'Refugio Ciego'],[2,0,'La Última Boya']].forEach(([a,b,n])=>nuevo('Estación',n,-1,[0,9000,0],0,'#ff9a7a','Espacio profundo, entre '+SIS[a]+' y '+SIS[b],mul(add(C[a],C[b]),.5)));
-$('mapaLista').innerHTML=SIS.concat('Espacio profundo').map((s,i)=>{const k=i<3?i:-1,de=t=>O.filter(o=>o.k===k&&o.tipo===t).map(o=>o.n).join(', ');return'<p><strong>'+s+'</strong></p><ul>'+[['Planeta','Planetas'],['Luna','Lunas'],['Estación','Estaciones'],['Asteroides','Asteroides']].filter(([t])=>de(t)).map(([t,x])=>'<li>'+x+': '+de(t)+'</li>').join('')+'</ul>'}).join('');
+nuevo('Estación','Megaestación Nova',3,[0,0,0],0,'#9fd8ff','');
+$('mapaLista').innerHTML=SIS.concat('Espacio profundo').map((s,i)=>{const k=i<4?i:-1,de=t=>O.filter(o=>o.k===k&&o.tipo===t).map(o=>o.n).join(', ');return'<p><strong>'+s+'</strong></p><ul>'+[['Planeta','Planetas'],['Luna','Lunas'],['Estación','Estaciones'],['Asteroides','Asteroides']].filter(([t])=>de(t)).map(([t,x])=>'<li>'+x+': '+de(t)+'</li>').join('')+'</ul>'}).join('');
 
 const cv=$('mapa3d'),x=cv.getContext('2d');let t,d,yaw=.6,pit=.6,sel,W,H,pend=0;
 const pedir=()=>{if(!pend)pend=requestAnimationFrame(dibuja)};
@@ -64,7 +66,7 @@ function dibuja(){pend=0;vivo();x.clearRect(0,0,W,H);cajas=[];x.lineWidth=1;
  C.forEach((c,k)=>{for(const e of[0,1,2]){circulo(c,30000,e,e?'#b36bff44':'#c48bff',!e);if(d>45000)circulo(c,86000,e,e?'#73e4ff22':'#73e4ff99',!e)}
   const a=proy(add(c,[0,0,-30000]));if(a&&d<120000)texto('Abismo (30 km)',a.x,a.y,'#d3a6ff');
   if(d>45000){const l=proy(add(c,[0,0,86000]));if(l)texto('Límite (86 km)',l.x,l.y,'#73e4ff')}});
- if(d>90000)C.forEach((c,k)=>{const b=C[(k+1)%3],p=proy(c),q=proy(b),m=proy(mul(add(c,b),.5));if(p&&q&&m){x.strokeStyle='#ffffff22';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();texto(km(c,b),m.x,m.y+16,'#8195ad')}});
+ if(d>90000)C.forEach((c,k)=>{const b=C[(k+1)%C.length],p=proy(c),q=proy(b),m=proy(mul(add(c,b),.5));if(p&&q&&m){x.strokeStyle='#ffffff22';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();texto(km(c,b),m.x,m.y+16,'#8195ad')}});
  if(d<30000)for(const o of orb)circulo(o.c,o.d,0,'#ffffff22',0,o.t);
  const v=O.map(o=>{const p=proy(o.p);o.s=p&&p.x>-60&&p.x<W+60&&p.y>-60&&p.y<H+60?p:null;return o}).filter(o=>o.s).sort((a,b)=>b.s.z-a.s.z);
  for(const o of v){const{x:px,y:py,s}=o.s,r=Math.max(o.r*s,o.tipo==='Planeta'?3:o.tipo==='Sol'?4:2);o.rp=r;x.fillStyle=o.col;x.beginPath();

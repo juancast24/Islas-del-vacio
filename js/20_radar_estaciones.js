@@ -26,8 +26,8 @@ function chocar(c){const p=ship.position,x=p.x-c.x,y=p.y-c.y,z=p.z-c.z,h=Math.hy
  else{const a=h-190,b=y+70,d=Math.hypot(a,b)||.01;if(d<13+m){n=[x/h*a/d,b/d,z/h*a/d];q=13+m-d}}
  if(n){p.x+=n[0]*q;p.y+=n[1]*q;p.z+=n[2]*q;speed*=.6;vy=0}}
 (function paso(){requestAnimationFrame(paso);const E=extras[actual];
- if(E)E.est.forEach((e,i)=>{const P=defs[i+1];e.G.position.copy(P.pos).addScaledVector(DIR,P.r*[3.6,3.4][i]);alumbrar(e)});
+ if(E)E.est.forEach((e,i)=>{if(e.propia)return;const P=defs[i+1];e.G.position.copy(P.pos).addScaledVector(DIR,P.r*[3.6,3.4][i]);alumbrar(e)});
  for(const t of SITIOS)if(t.G.visible)alumbrar(t.e);
  if(av.on||muerto||(land&&land.body))return;
- for(const c of __estaciones()){if(ship.position.distanceTo(c)>260)continue;shake=0;if(!land)chocar(c)}})();
+ for(const c of __estaciones()){if(window.__megaPos===c)continue;if(ship.position.distanceTo(c)>260)continue;shake=0;if(!land)chocar(c)}})();
 })();

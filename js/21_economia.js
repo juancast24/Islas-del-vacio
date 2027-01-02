@@ -3,7 +3,7 @@
 /* nombre, color, dureza, precio */
 const MIN=[['Jade',0x45d98a,1,4],['Hierro rojo',0xd8603a,1.6,6],['Cristal de hielo',0x8fe3ff,1.2,5],['Ámbar',0xffb52e,1,6],['Cobre',0xd98a5a,1.5,7],['Obsidiana',0x5a3f7a,2.4,11],['Aurelio',0xf7e26b,1.8,9],['Zafiro',0x4a78ff,2,10],['Platino',0xdfe8f2,2.8,14]],AST='Mineral de asteroide';
 const planetas=k=>k===0?['Verdania','Ferrox','Glacia']:SISTEMAS[k].plan.map(p=>p.name);
-const deNodo=n=>{if(n.rock||!n.P)return -1;const i=planetas(actual).indexOf(n.P.name);return i<0?-1:actual*3+i};
+const deNodo=n=>{if(n.rock||!n.P)return -1;const i=planetas(actual).indexOf(n.P.name);return i<0?-1:(actual%3)*3+i};
 const KE='islas-economia';let E={inv:{},mision:null,mej:{}};try{Object.assign(E,JSON.parse(localStorage.getItem(KE)))}catch(e){}
 const grabar=()=>{try{localStorage.setItem(KE,JSON.stringify(E))}catch(e){}save()};
 const total=()=>Object.values(E.inv).reduce((a,b)=>a+b,0);
