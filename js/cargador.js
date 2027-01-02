@@ -57,7 +57,8 @@ const CODIGO=[
  "js/35_trenes.js"
 ,"js/36_mapa3d.js","js/37_oceano.js","js/38_nova.js","js/39_destino.js","js/40_modulos.js",
  "js/vendor/colyseus.js",
- "js/41_multijugador.js"
+ "js/41_multijugador.js",
+ "js/42_copiloto.js"
 ];
 /* Carga los modelos en paralelo y después ejecuta el juego en orden. */
 (async()=>{
