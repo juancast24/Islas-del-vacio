@@ -43,7 +43,7 @@ class Sala extends Room{
     this.j.set(c.sessionId,{id:c.sessionId,nombre,avatar:o.avatar==='clasico'?'clasico':'dino',ultimo:0});this.broadcast('chat',{de:'',msg:nombre+' entró'})}
   onLeave(c){const p=this.j.get(c.sessionId);if(p)this.sacar(p);this.j.delete(c.sessionId);if(p)this.broadcast('chat',{de:'',msg:p.nombre+' salió'})}
 }
-const app=express();app.use(cors());app.get('/estado',(q,r)=>r.json({1:salas[1].size,2:salas[2].size,max:8}));
+const app=express();app.use(cors());app.get('/estado',(q,r)=>r.json({1:salas[1].size,2:salas[2].size,max:8,v:4}));
 const server=http.createServer(app),juego=new Server({transport:new WebSocketTransport({server})});
 juego.define('sala',Sala).filterBy(['srv']);
 juego.listen(Number(process.env.PORT)||2567).then(()=>console.log('Servidor listo'));
