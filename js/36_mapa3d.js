@@ -25,9 +25,9 @@ PL.forEach((ps,k)=>{
  const n={};const nom=P=>{n[P[0]]=(n[P[0]]||0)+1;return'Luna '+['I','II'][n[P[0]]-1]+' de '+P[0]};
  if(!k)[[0,150,3600],[1,120,2500],[1,180,3500],[2,110,2400],[3,130,2500],[4,100,2200],[5,170,3600],[5,90,2900],[6,140,3200]].forEach(([j,r,d],i)=>luna(k,ps[j],nom(ps[j]),r*1.4,d*1.4,i*1.9+1,.15+i*.12));
  else ps.forEach((P,j)=>luna(k,P,nom(P),154+j*42,P[2]*2.4+j*300,k+j*2,.15+j*.15));
- [['Puerto Helios','Muelle Ceres'],['Fragua Ámbar','Depósito 7'],['Faro Boreal','Atalaya']][k].forEach((s,j)=>{const P=ps[j+1];nuevo('Estación',s,k,add(P[1],mul([.3,.95,.1],P[2]*[2.3,2.1][j])),0,'#ff9a7a','Junto a '+P[0])});
+ [['Puerto Helios','Muelle Ceres'],['Fragua Ámbar','Depósito 7'],['Faro Boreal','Atalaya'],[]][k].forEach((s,j)=>{const P=ps[j+1];nuevo('Estación',s,k,add(P[1],mul([.3,.95,.1],P[2]*[2.3,2.1][j])),0,'#ff9a7a','Junto a '+P[0])});
  nuevo('Asteroides','Cinturón principal',k,[0,1020,0],325,'#c48bff','Incluye rocas ricas');
- [[0,1],[1,2],[2,0]].forEach(([a,b])=>nuevo('Asteroides','Cúmulo '+ps[a][0]+'–'+ps[b][0],k,add(mul(add(ps[a][1],ps[b][1]),.5),[0,900,0]),550,'#c48bff','Agrupación de asteroides'));
+ (k<3?[[0,1],[1,2],[2,0]]:[]).forEach(([a,b])=>nuevo('Asteroides','Cúmulo '+ps[a][0]+'–'+ps[b][0],k,add(mul(add(ps[a][1],ps[b][1]),.5),[0,900,0]),550,'#c48bff','Agrupación de asteroides'));
 });
 [[0,1,'Estación Umbral'],[1,2,'Refugio Ciego'],[2,0,'La Última Boya']].forEach(([a,b,n])=>nuevo('Estación',n,-1,[0,9000,0],0,'#ff9a7a','Espacio profundo, entre '+SIS[a]+' y '+SIS[b],mul(add(C[a],C[b]),.5)));
 nuevo('Estación','Megaestación Nova',3,[0,0,0],0,'#9fd8ff','');
