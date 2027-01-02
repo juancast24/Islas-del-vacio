@@ -47,7 +47,7 @@ const arribaDe=b=>V(0,1,0).applyQuaternion(b.G.quaternion);
 const yo=()=>av.on?av.pos:ship.position;
 const cerca=r=>lista.find(b=>b.G&&b.G.visible&&yo().distanceTo(b.G.position)<r);
 /* enganches con las colisiones, la gravedad y el atraque del juego */
-window.__solidosBase=()=>lista.filter(b=>b.G&&b.G.visible&&yo().distanceTo(b.G.position)<60).map(b=>b.G);
+window.__solidosBase=()=>lista.filter(b=>b.G&&b.G.visible&&yo().distanceTo(b.G.position)<110).map(b=>b.G);
 window.__soporteBase=p=>{for(const b of lista){if(!b.G||!b.G.visible||b.d.tipo!=='espacio')continue;const l=aLocal(b,p);if(Math.hypot(l.x,l.z)<24&&l.y>-2&&l.y<26)return{u:arribaDe(b),h:l.y-.1,g:8,nombre:'Mi base espacial'}}return null};
 window.__atracarBase=()=>{for(const b of lista){if(!b.G||!b.G.visible||b.d.tipo!=='espacio')continue;const l=aLocal(b,ship.position);if(l.length()>70||l.y<0)continue;
   if(Math.abs(speed)>40){say('Demasiado rápido para posarte.');return true}const f=V(0,0,1).applyQuaternion(ship.quaternion);
@@ -92,7 +92,7 @@ function mover(){if(!pend)return;const x=sitio(),tipo=x.tipo||pend.d.tipo,d=prop
   if(pend.G&&pend.d.tipo!==tipo){S.remove(pend.G);pend.G=null}pend.d=d;
   const nuevo=!pend.G;if(nuevo){pend.G=construir(tipo,d.h);pend.G.traverse(o=>{if(o.isMesh)o.material=pend.m});S.add(pend.G)}
   if(d.libre){pend.G.visible=true;pend.G.position.copy(d.libre)}else situar(pend);
-  if(!d.error&&lista.some(b=>b.G&&b.G.visible&&b.G.position.distanceTo(pend.G.position)<55))d.error='Ya hay una base muy cerca.';
+  if(!d.error&&lista.some(b=>b.G&&b.G.visible&&b.G.position.distanceTo(pend.G.position)<140))d.error='Ya hay una base muy cerca.';
   pend.m.color.setHex(d.error?0xff6a4a:0x5fe8ff);pend.aviso.textContent=d.error||COSTE[tipo].n+': lista para colocar.'}
 function empezar(){const x=sitio();if(x.error)return say(x.error);const f=falta(x.tipo);if(f)return say(f);if(lista.length>=3)return say('Ya tienes 3 bases. Desmonta una.');
   cerrar();quitarFantasma();
@@ -108,10 +108,10 @@ function abrir(){if(v)return cerrar();if(!eco())return;quitarFantasma();v=docume
  texto('BASES',v,'color:#ffd27a;font-weight:700');texto('Bodega: '+inv(e.inv()),v);
  const s=sitio();for(const[t,c]of Object.entries(COSTE))boton((t==='suelo'?'⌂ ':'◉ ')+c.n+' · '+c.total+' minerales'+(c.ast?' ('+c.ast+' de '+e.AST+')':''),()=>{if(s.tipo!==t)return say(t==='suelo'?'Construye esta en la superficie de un planeta.':'Construye esta en el espacio, lejos de un planeta.');empezar()},v).style.opacity=s.tipo===t?1:.5;
  if(s.error)texto(s.error,v,'color:#ff9a7a');
- const b=cerca(40);if(b){texto('Almacén de esta base: '+inv(b.d.alm),v,'margin-top:8px');
+ const b=cerca(75);if(b){window.__panelModulos&&__panelModulos(b,v,boton,texto,()=>{cerrar();abrir()},grabar);texto('Almacén de esta base: '+inv(b.d.alm),v,'margin-top:8px');
   boton('⬇ Guardar la bodega aquí',()=>{for(const[k,q]of Object.entries(e.inv())){b.d.alm[k]=(b.d.alm[k]||0)+q}e.vaciar();grabar();cerrar();abrir()},v);
   boton('⬆ Sacar del almacén',()=>{let libre=capT()-cargo;for(const k in b.d.alm){const q=Math.min(libre,b.d.alm[k]);if(q>0){e.sumar(k,q);b.d.alm[k]-=q;libre-=q}}grabar();cerrar();abrir()},v);
-  boton('Desmontar (recuperas la mitad)',()=>{if(Object.values(b.d.alm).some(q=>q>0))return say('Vacía primero el almacén.');const q=Math.min(capT()-cargo,COSTE[b.d.tipo].total>>1);e.sumar(e.AST,q);S.remove(b.G);lista.splice(lista.indexOf(b),1);grabar();cerrar()},v)}
+  boton('Desmontar (recuperas la mitad)',()=>{if((b.d.mods||[]).some(Boolean))return say('Quita primero las ampliaciones.');if(Object.values(b.d.alm).some(q=>q>0))return say('Vacía primero el almacén.');const q=Math.min(capT()-cargo,COSTE[b.d.tipo].total>>1);e.sumar(e.AST,q);S.remove(b.G);lista.splice(lista.indexOf(b),1);grabar();cerrar()},v)}
  boton('Cerrar',cerrar,v)}
 const menu=document.createElement('button');menu.textContent='⌂ Bases';menu.className='apie-ok';menu.onclick=()=>{abrir();menu.blur()};(document.getElementById('arriba')||document.body).append(menu);
 addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat)abrir()});

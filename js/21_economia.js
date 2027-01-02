@@ -26,6 +26,7 @@ const vistos=new WeakSet();setInterval(()=>{for(const n of nodes){if(vistos.has(
 const estaciones=()=>[...(extras[actual]?extras[actual].est:[]),...SITIOS.filter(t=>t.G.visible).map(t=>t.e)];
 const posE=e=>{const t=SITIOS.find(t=>t.e===e);return t?t.G.position:e.G.position};
 function lugar(){const p=av.on?av.pos:ship.position;
+ const W=window.__tallerBase&&__tallerBase();if(W)return{s:actual,n:W,est:true};
  for(const e of estaciones())if(p.distanceTo(posE(e))<200)return{s:actual,n:e.nombre,est:true};
  const P=av.on?av.P:near();if(P&&P.base&&p.distanceTo(P.base)<70)return{s:actual,n:P.name,est:false};return null}
 const igual=(a,b)=>a&&b&&a.n===b.n&&a.est===b.est&&(a.est||a.s===b.s);

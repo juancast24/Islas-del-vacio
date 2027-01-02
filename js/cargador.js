@@ -55,7 +55,7 @@ const CODIGO=[
  "js/33_mandos.js",
  "js/34_mapa.js",
  "js/35_trenes.js"
-,"js/36_mapa3d.js","js/37_oceano.js","js/38_nova.js","js/39_destino.js"];
+,"js/36_mapa3d.js","js/37_oceano.js","js/38_nova.js","js/39_destino.js","js/40_modulos.js"];
 /* Carga los modelos en paralelo y después ejecuta el juego en orden. */
 (async()=>{
  const aviso=document.createElement('div');aviso.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000;color:#8fe6ff;font:16px system-ui;z-index:999';document.body.append(aviso);
