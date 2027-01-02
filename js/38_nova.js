@@ -21,9 +21,16 @@ const sala=(x,z,w,d,alto,puertas,nombre)=>{suelo(x,z,w,d);for(const[l,px,pz,larg
  caja(x,alto+1,z,w+2,2,d+2);cartel(nombre,x,alto+5,z)};
 const consola=(x,z,w,d)=>{caja(x,1,z,w,2,d,rojo);pon(M,new T.BoxGeometry(w*.8,1.2,.3),luzM,x,3,z)};
 const anim={};
+/* carga el modelo; si el cargador es viejo lo descarga aquí, y si falla lo dice en pantalla */
+const leer=async(clave,ruta)=>{if(ASSET[clave])return ASSET[clave];const r=await fetch(ruta,{cache:'no-cache'});if(!r.ok)throw new Error(ruta+' ('+r.status+')');return new Uint8Array(await r.arrayBuffer())};
+function fallo(e){const d=document.createElement('div');d.style.cssText='position:fixed;z-index:90;left:8px;right:8px;bottom:8px;padding:8px;background:#7a1010;color:#fff;font:13px system-ui;border-radius:8px';d.textContent='No se pudo crear la megaestación: '+(e&&e.message||e)+' (toca para cerrar)';d.onclick=()=>d.remove();document.body.append(d)}
+async function modelo(G){try{
+ const col=await leer('estacion_col','assets/estaciones/megaestacion.json'),glb=await leer('estacion','assets/estaciones/megaestacion.glb');
+ for(const c of JSON.parse(new TextDecoder().decode(col)))cajas.push(c);
+ new T.GLTFLoader().parse(glb.slice().buffer,'',g=>{g.scene.traverse(o=>{if(o.name.startsWith('anim_'))anim[o.name]=o;if(o.isMesh)o.material.metalness=Math.min(o.material.metalness,.45)});G.add(g.scene)},fallo)
+}catch(e){fallo(e)}}
 function construir(){
- for(const c of JSON.parse(new TextDecoder().decode(ASSET.estacion_col)))cajas.push(c);
- new T.GLTFLoader().parse(ASSET.estacion.slice().buffer,'',g=>{g.scene.traverse(o=>{if(o.name.startsWith('anim_'))anim[o.name]=o;if(o.isMesh)o.material.metalness=Math.min(o.material.metalness,.45)});M.add(g.scene)});
+ modelo(M);
  for(const[t,x,y,z]of[['PLAZA CENTRAL',0,18,0],['CENTRO DE MANDO',0,23,-135],['COMUNICACIONES',93,46,-135],['TALLER',0,23,135],['HANGAR A',135,36,36],['HANGAR B',-135,36,36]])cartel(t,x,y,z)}
 /* mecánicas: centrífugas, paneles, radar, brazo y compuertas */
 function mover(l,t,dt){const A=anim,gira=(n,eje,v)=>{if(A[n])A[n].rotation[eje]=v};
