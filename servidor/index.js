@@ -22,7 +22,7 @@ class Sala extends Room{
     this.onMessage('disparo',(c,m)=>{const p=J(c.sessionId);if(!p||!p.en||!m||!vec(m.o,3)||!vec(m.d,3)||Date.now()-(p.tiro||0)<180)return;p.tiro=Date.now();this.broadcast('disparo',{o:m.o,d:m.d})});
     this.onMessage('salir',c=>{const p=J(c.sessionId);p&&this.sacar(p)});
     this.onMessage('chatg',(c,t)=>{const p=J(c.sessionId),msg=texto(t,160);if(!p||!p.g||!msg||Date.now()-p.ultimo<700)return;p.ultimo=Date.now();grupo(p.g).forEach(x=>{const k=cli(x.id);k&&k.send('chat',{de:p.nombre,msg,g:1})})});
-    this.setSimulationInterval(()=>{this.j.forEach(x=>{const h=x.en&&this.j.get(x.en);if(x.en&&(!h||h.pie||h.g!==x.g))x.en=null});this.broadcast('mundo',[...this.j.values()].map(({ultimo,inv,tiro,...p})=>p))},100)}
+    this.setSimulationInterval(()=>{this.j.forEach(x=>{const h=x.en&&this.j.get(x.en);if(x.en&&(!h||h.pie||h.g!==x.g))x.en=null});this.broadcast('mundo',[...this.j.values()].map(({ultimo,inv,tiro,...p})=>p))},50);this.setPatchRate(null)}
   onJoin(c,o){let nombre=texto(o.nombre,16)||'Piloto';const usados=[...this.j.values()].map(p=>p.nombre);for(let i=2,b=nombre;usados.includes(nombre);i++)nombre=b+' '+i;
     this.j.set(c.sessionId,{id:c.sessionId,nombre,avatar:o.avatar==='clasico'?'clasico':'dino',ultimo:0});this.broadcast('chat',{de:'',msg:nombre+' entró'})}
   onLeave(c){const p=this.j.get(c.sessionId);if(p)this.sacar(p);this.j.delete(c.sessionId);if(p)this.broadcast('chat',{de:'',msg:p.nombre+' salió'})}
