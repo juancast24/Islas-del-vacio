@@ -4,16 +4,20 @@ const boton=(t,f,p,css)=>{const b=document.createElement('button');b.textContent
 const barra=document.createElement('div');barra.id='energia';barra.style.cssText='position:fixed;left:14px;bottom:calc(165px + env(safe-area-inset-bottom));flex-direction:column;z-index:21;display:none;gap:8px;white-space:nowrap';document.body.append(barra);
 let posada=false,flota=false,recogido=false,off=0,caida=0,clave='';
 const grande=()=>['mamut','corsario','juggernaut','crucero'].includes(nave);
-const bOn=boton('',()=>{toggleEngine();if(on){audio();tone(70,420,1.2,'sawtooth',.18);burst(200,900,1,.2)}else{flota=false;tone(300,50,.8,'sawtooth',.15)}},barra);
-const bTren=boton('',()=>{recogido=!recogido;flota=false;burst(500,120,.7,.25)},barra);
-const bFlota=boton('',()=>{if(!on)return say('Enciende la nave primero.');flota=!flota;burst(500,120,.7,.25)},barra);
+/* naves pesadas: 1 encendido, 2 antigravedad, 3 tren de aterrizaje */
+/* zumbido propio: onda, frecuencia inicial y final, duración */
+const ANTIG={mamut:['triangle',38,110,2],corsario:['sawtooth',55,240,1.5],juggernaut:['sawtooth',28,90,2.4],crucero:['sine',45,150,2.8]};
+function zumbido(sube){const[w,f,g,t]=ANTIG[nave]||ANTIG.corsario;audio();tone(sube?f:g,sube?g:f,t,w,.16);tone((sube?f:g)*3.02,(sube?g:f)*3,t,'sine',.07,.08);burst(sube?300:160,700,t*.6,.15)}
+const bOn=boton('',()=>{if(on&&land&&recogido&&grande())return say('Baja el tren antes de apagar.');toggleEngine();if(on){audio();tone(70,420,1.2,'sawtooth',.18);burst(200,900,1,.2)}else{if(flota)zumbido(false);flota=false;tone(300,50,.8,'sawtooth',.15)}},barra);
+const bFlota=boton('',()=>{if(!on)return say('Primero enciende la nave.');if(flota&&recogido)return say('Baja el tren antes de quitar la antigravedad.');flota=!flota;zumbido(flota)},barra);
+const bTren=boton('',()=>{if(!recogido&&!(on&&flota))return say('Primero activa la antigravedad.');recogido=!recogido;burst(500,120,.7,.25)},barra);
 window.__trenArriba=false;window.__antig=()=>grande()?flota&&on:null;
 /* altura al estar en tierra: flotando sube, sin tren baja hasta apoyar el casco */
 window.__altura=dt=>{let meta=0;if(flota&&on)meta=4;else if(recogido&&modelo){if(!caida){ship.updateMatrixWorld(true);const inv=ship.matrixWorld.clone().invert(),min=o=>{const c=new THREE.Box3();o.traverse(m=>{if(m.isMesh){m.geometry.computeBoundingBox();c.union(m.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(m.matrixWorld)))}});return c.min.y};caida=Math.max(.01,min(modelo)-min(legs))}meta=-caida}
  off+=(meta-off)*Math.min(1,dt*(meta<off?5:2));ship.position.addScaledVector(new THREE.Vector3(0,1,0).applyQuaternion(ship.quaternion),off)};
 function luces(){for(const raiz of[modelo,...flames.map(f=>f.userData.core)])if(raiz)raiz.traverse(o=>{if(o.isLight){const u=o.userData;u.c0=u.c0||o.color.clone();o.color.copy(u.c0).multiplyScalar(on?1:0)}
  else if(o.isMesh)for(const m of[].concat(o.material)){const u=m.userData;if(m.emissive){if(u.e0===undefined)u.e0=m.emissiveIntensity;m.emissiveIntensity=on?u.e0:0}else if(m.isMeshBasicMaterial&&!m.transparent){u.c0=u.c0||m.color.clone();m.color.copy(u.c0).multiplyScalar(on?1:.12)}}})}
-setInterval(()=>{if(clave!==nave){clave=nave;recogido=false;off=caida=0;flota=!land&&on}if(!on)flota=false;if(!land&&posada&&on&&grande())flota=true;posada=!!land;if(!land){recogido=false;off=caida=0}window.__trenArriba=flota||recogido;luces();
+setInterval(()=>{if(clave!==nave){clave=nave;recogido=false;off=caida=0;flota=!land&&on}if(!on)flota=false;if(!land&&posada&&on&&grande())flota=true;posada=!!land;if(!land){recogido=false;off=caida=0}window.__trenArriba=recogido;luces();
  const ver=ship.visible&&!av.on&&!muerto&&!document.getElementById('lobby');barra.style.display=ver?'flex':'none';
  bOn.hidden=on&&Math.abs(speed)>3;bOn.textContent=on?'⏻ Apagar':'⏻ Encender';bTren.hidden=!(land&&grande());bFlota.hidden=!grande();bTren.textContent=recogido?'Bajar tren':'Recoger tren';bFlota.textContent=flota?'Antigravedad: sí':'Antigravedad: no'},150);
 /* última base visitada */
