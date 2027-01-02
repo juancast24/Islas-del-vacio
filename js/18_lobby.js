@@ -41,7 +41,7 @@ function ajustes(){const v=panel(88);el('h1','Ajustes',v);
   const mando=[...document.querySelectorAll('button')].find(b=>b.textContent.startsWith('Mando:'));
   if(mando){const nom=()=>mando.textContent.includes('joystick')?'Joystick':'Botones';opcion('Mando',nom,()=>mando.click(),carpeta('Controles'))}
   const ju=carpeta('Juego');for(const[n,ver,cambiar]of window.__op||[])opcion(n,()=>sn(ver()),cambiar,ju);
-  opcion('Clima',()=>sn(!window.__climaNo),()=>{window.__climaNo=!window.__climaNo;poner('clima',window.__climaNo?'0':'1')},ju);
+  opcion('Clima',()=>sn(!window.__climaNo||!!window.__multi),()=>{if(window.__multi)return say('En multijugador el clima es el mismo para todos.');window.__climaNo=!window.__climaNo;poner('clima',window.__climaNo?'0':'1')},ju);
   const guardar=[...document.querySelectorAll('button')].find(b=>b.textContent==='Guardar');
   if(guardar)boton('Guardar partida',()=>guardar.click(),carpeta('Partida'));
   const rojo=b=>(b.style.cssText+=';background:#8f1d1d;border-color:#ff6a5a;flex:none',b);
@@ -55,7 +55,7 @@ function ajustes(){const v=panel(88);el('h1','Ajustes',v);
   if(borrarB){let p=hojas.find(h=>h.firstElementChild.textContent==='Partida');if(!p){p=carpeta('Partida');hojas.push(p)}p.append(borrarB)}
   const ver=i=>hojas.forEach((h,j)=>{h.open=true;h.style.display=i===j?'':'none';tabs[j].classList.toggle('sel',i===j)});
   hojas.forEach((h,i)=>{h.firstElementChild.style.display='none';tabs[i]=boton(h.firstElementChild.textContent,()=>ver(i),barra)});ver(0)}
-function borrar(){window.__olvidarLugar&&__olvidarLugar();const claves=['islas-vacio-save','islas-economia','islas-bases','ultimaBase','nave','avatar','islas-sacadas','islas-tiempo','islas-orbitas','islas-salto'];
+function borrar(){const claves=['islas-vacio-save','islas-ancla','islas-economia','islas-bases','ultimaBase','nave','avatar','islas-sacadas','islas-tiempo','islas-orbitas','islas-salto'];
   try{Storage.prototype.setItem=()=>{};for(const k of claves)localStorage.removeItem(k)}catch(e){return say('Este navegador no permite borrar los datos.')}
   location.reload()}
 /* créditos */

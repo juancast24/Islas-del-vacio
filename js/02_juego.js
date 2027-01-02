@@ -966,7 +966,8 @@ function tick(now){requestAnimationFrame(tick);for(const P of defs){const d=cam.
  /* aterrizaje */
  if(k('KeyL')&&!lHeld){if(land)land.leave=true;else if(!atracar())tryLand(P,up,alt)}lHeld=!!k('KeyL');
  if(land){const B=land.body;if(!on&&(land.leave||k('Space'))){land.leave=false;say('Enciende la nave primero.')}
-  if((on&&(land.leave||k('Space')))||(land.n&&land.n.hp<=0)){const u=land.nor.clone();if(B)u.applyQuaternion(B.quaternion);ship.position.addScaledVector(u,8);land=null;on=true;pull.set(0,0,0);say('Despegando.')}
+  if(on&&(land.leave||k('Space'))){const falta=window.__falta&&__falta();if(falta){say(falta);land.leave=false;keys.Space=false}}
+   if((on&&(land.leave||k('Space')))||(land.n&&land.n.hp<=0)){const u=land.nor.clone();if(B)u.applyQuaternion(B.quaternion);ship.position.addScaledVector(u,8);land=null;on=true;pull.set(0,0,0);say('Despegando.')}
   else{land.t=Math.min(1,land.t+dt/1.8);const e=land.t*land.t*(3-2*land.t),p=land.from.clone().lerp(land.to,e),qq=land.q0.clone().slerp(land.q1,e);if(B){B.updateMatrixWorld();B.localToWorld(p);qq.premultiply(B.quaternion)}ship.position.copy(p);ship.quaternion.copy(qq);speed=vy=0;vel.set(0,0,0);window.__altura&&__altura(dt)}}
  gear=clamp(gear+(land&&!window.__trenArriba?1:-1)*dt/1.1,0,1);legs.visible=true;for(const l of legs.children){const u=l.userData;if(u.tren){u.tren(gear);continue}if(!u.j1)continue;const x=clamp(gear*1.3-u.i*.15,0,1),a=x*x*(3-2*x),deg=Math.PI/180;
  l.rotation.y=u.base+(u.i?1:-1)*u.sx*.55*a;u.j1.rotation.z=(180+170*a)*deg;u.j2.rotation.z=(180-235*a)*deg}
