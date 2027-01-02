@@ -726,7 +726,7 @@ addEventListener('pagehide',()=>{try{localStorage.setItem('islas-tiempo',edad)}c
 const ang=(()=>{try{return JSON.parse(localStorage.getItem('islas-orbitas'))||{}}catch(e){return{}}})();let carga=100;
 try{const v=localStorage.getItem('islas-salto');if(v!==null)carga=+v}catch(e){}
 addEventListener('pagehide',()=>{try{localStorage.setItem('islas-orbitas',JSON.stringify(ang));localStorage.setItem('islas-salto',carga)}catch(e){}});
-function orbitarPlaneta(P,i,dt){const n=P.name;const es=extras[actual]&&i>0&&extras[actual].est[i-1];if(ship.position.distanceTo(P.pos)>P.r*3&&!land&&!(es&&ship.position.distanceTo(es.G.position)<600))ang[n]=(ang[n]||0)+dt*2*Math.PI/(43200+i*10800);
+function orbitarPlaneta(P,i,dt){const n=P.name;const es=extras[actual]&&i>0&&extras[actual].est[i-1];if(!window.__multi&&ship.position.distanceTo(P.pos)>P.r*3&&!land&&!(es&&ship.position.distanceTo(es.G.position)<600))ang[n]=(ang[n]||0)+dt*2*Math.PI/(43200+i*10800);
  const da=(ang[n]||0)-(P.ap||0);if(!da)return;P.ap=ang[n]||0;const d=P.pos.clone().sub(SOL).applyAxisAngle(V(0,1,0),da).add(SOL).sub(P.pos);
  if(i===0){for(const k of rocks)if(k.w.distanceTo(P.pos)<P.r*3){k.w.add(d);k.m.position.add(d)}if(actual===0)belt.add(d)}
  P.pos.add(d);P.root.position.add(d);P.base.add(d);for(const k of nodes)if(k.P===P)k.w.add(d)}
