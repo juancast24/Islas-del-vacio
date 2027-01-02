@@ -25,7 +25,7 @@ PL.forEach((ps,k)=>{
  const n={};const nom=P=>{n[P[0]]=(n[P[0]]||0)+1;return'Luna '+['I','II'][n[P[0]]-1]+' de '+P[0]};
  if(!k)[[0,150,3600],[1,120,2500],[1,180,3500],[2,110,2400],[3,130,2500],[4,100,2200],[5,170,3600],[5,90,2900],[6,140,3200]].forEach(([j,r,d],i)=>luna(k,ps[j],nom(ps[j]),r*1.4,d*1.4,i*1.9+1,.15+i*.12));
  else ps.forEach((P,j)=>luna(k,P,nom(P),154+j*42,P[2]*2.4+j*300,k+j*2,.15+j*.15));
- [['Puerto Helios','Muelle Ceres'],['Fragua Ámbar','Depósito 7'],['Faro Boreal','Atalaya'],[]][k].forEach((s,j)=>{const P=ps[j+1];nuevo('Estación',s,k,add(P[1],mul([.3,.95,.1],P[2]*[2.3,2.1][j])),0,'#ff9a7a','Junto a '+P[0])});
+ [['Puerto Helios','Muelle Ceres'],['Fragua Ámbar','Depósito 7'],['Faro Boreal','Atalaya'],[]][k].forEach((s,j)=>{const P=ps[j+1];nuevo('Estación',s,k,add(P[1],mul([.3,.95,.1],P[2]*[3.6,3.4][j])),0,'#ff9a7a','Junto a '+P[0])});
  nuevo('Asteroides','Cinturón principal',k,[0,1020,0],325,'#c48bff','Incluye rocas ricas');
  (k<3?[[0,1],[1,2],[2,0]]:[]).forEach(([a,b])=>nuevo('Asteroides','Cúmulo '+ps[a][0]+'–'+ps[b][0],k,add(mul(add(ps[a][1],ps[b][1]),.5),[0,900,0]),550,'#c48bff','Agrupación de asteroides'));
 });
@@ -93,8 +93,10 @@ cv.onpointercancel=e=>dedos.delete(e.pointerId);
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.15:.87)},{passive:false});
 new ResizeObserver(()=>{const k=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*k;cv.height=H*k;x.setTransform(k,0,0,k,0,0);pedir()}).observe(cv);
 const ir=document.createElement('button');ir.type='button';ir.className='key';ir.textContent='Fijar destino';
-ir.onclick=()=>{const k=C.findIndex(c=>c[0]===t[0]&&c[2]===t[2]),n=sel&&sel.k>=0?sel.k:k;
- if(n<0||n===actual){$('mapaInfo').textContent='Elige otro sistema para fijar el destino.';return}destino=n;try{rotulo()}catch(e){}$('mapaInfo').textContent='Destino: '+SIS[n]};$('mapaBarra').append(ir);
+ir.onclick=()=>{if(!sel||!sel.p||sel.tipo==='Tú'){$('mapaInfo').textContent='Toca primero una estación, planeta u otro objeto.';return}
+ __fijarDestino(sel.n,sel.k,sel.p.slice());$('mapaInfo').textContent='Destino fijado: '+sel.n};
+const no=document.createElement('button');no.type='button';no.className='key';no.textContent='Quitar destino';no.onclick=()=>{__quitarDestino();$('mapaInfo').textContent='Sin destino fijado.'};$('mapaBarra').append(no);
+$('mapaBarra').append(ir);
 vista(actual);let reloj=0;
 return{abrir(){vista(actual);reloj=setInterval(pedir,500)},cerrar(){clearInterval(reloj)}};
 }

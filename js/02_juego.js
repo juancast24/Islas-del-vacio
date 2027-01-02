@@ -698,12 +698,12 @@ function drawMap(P,alt){const C=260,R0=236,big=map.classList.contains('big'),fs=
  if(local){const list=nodes.filter(n=>n.P===P&&n.hp>0).sort((a,b)=>a.w.distanceToSquared(ship.position)-b.w.distanceToSquared(ship.position));
   list.slice(1,30).forEach(n=>mark(n.w,'#46e0ff',7,'',900));
   if(list[0])mark(list[0].w,'#ffe066',12,'Recurso '+(list[0].w.distanceTo(ship.position)|0)+' m',900);
-  mark(P.base,'#ffb52e',11,'Base',900);window.__marcas&&__marcas(mark);for(const c of window.__estaciones?__estaciones():[])if(c.distanceTo(O)<4000)mark(c,'#ff9a7a',9,'Estación',900)}
+  mark(P.base,'#ffb52e',11,'Base',900);window.__marcas&&__marcas(mark);for(const c of window.__estaciones?__estaciones():[])if(c.distanceTo(O)<4000)mark(c,'#ff9a7a',9,window.__nombreEst?__nombreEst(c):'Estación',900)}
  else{for(const p of defs)mark(p.pos,hex(p.sky),p===P?15:11,p.name);
   for(const M of moons)if(big||M.m.position.distanceTo(O)<7000||window.RZ>1)mark(M.m.position,'#b9b4ac',6,big?'Luna':'');
   mark(belt,'#c48bff',9,'Asteroides');
   for(const n of rocks)if(n.rich&&n.hp>0&&n.w.distanceTo(ship.position)<900)mark(n.w,'#ff6ad5',5,'');
-  mark(SOL,'#ffd23a',18,'Sol');window.__marcas&&__marcas(mark);for(const c of window.__estaciones?__estaciones():[])mark(c,'#ff9a7a',9,'Estación')}
+  mark(SOL,'#ffd23a',18,'Sol');window.__marcas&&__marcas(mark);for(const c of window.__estaciones?__estaciones():[])mark(c,'#ff9a7a',9,window.__nombreEst?__nombreEst(c):'Estación')}
  mc.fillStyle='#fff';mc.beginPath();mc.moveTo(C,C-17);mc.lineTo(C+11,C+12);mc.lineTo(C-11,C+12);mc.fill();
  mc.fillStyle='#7fc8ff';mc.fillText(local?P.name:SISTEMAS[actual].nombre,C,500)}
 /* campos de asteroides, anillo solar, partículas y cometas */
