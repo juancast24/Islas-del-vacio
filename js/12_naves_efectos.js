@@ -104,6 +104,7 @@ function armar(){if(cabN)ship.remove(cabN);cabN=new T3.Group();ship.add(cabN);ca
   barra(F(-a*.7,alto,delante*.55),F(a*.7,alto,delante*.55),r);barra(F(-a,-.28*k,delante),F(a,-.28*k,delante),r)}
  pantallas=[holo(),holo()];relojHolo=0;
  if(!ocultosVidrio.length){const g=new T3.CylinderGeometry(a*1.3,a*1.3,1.1*k,24,1,true,-.8,1.6),v=new T3.Mesh(g,cristal);v.position.set(0,O.y+.05,O.z+delante-a*1.3);cabN.add(v)}
+ if(nave==='abejita'){cabN.children.forEach(o=>{if(o.isMesh)o.visible=false});modelo.traverse(o=>{if(o.isMesh&&o.material.name==='Cristal')ocultosVidrio.push(o)})}
  if(sentado){const p=sentado.clone(true);p.visible=true;p.scale.setScalar(k);p.position.set(0,O.y-.58*k,O.z-.15*k);p.traverse(o=>{if(o.name==='Astronauta_cabeza'||(o.name.startsWith('Astronauta_brazo_')&&!o.isMesh))o.visible=false});cabN.add(p);cabN.updateMatrixWorld(true);const iv=cabN.matrixWorld.clone().invert();p.traverse(o=>{if(o.isMesh&&new T3.Box3().setFromObject(o).applyMatrix4(iv).max.y>O.y-.13*k)o.visible=false})}
  S.traverse(o=>{if(o.isLight)o.layers.enable(1)});cabN.traverse(o=>o.layers.set(1))}
 /* cristal: reflejos suaves sobre la forma real del parabrisas */

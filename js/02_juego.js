@@ -386,12 +386,19 @@ FLOTA.crucero={name:'CRUCERO ÉGIDA',rol:'Crucero de batalla con hangar: pulsa N
  noz:[[-18,2],[18,2],[-18,-3],[18,-3]].map(([x,y])=>[x/3.5,y/3.5,-61/3.5]),armas:[[0,10.4,10],[0,10.4,25],[-7,10.4,-2],[7,10.4,-2]].map(p=>p.map(v=>v/3.5)),bx:1.5,bz:14,hb:8,hacer:cuerpoCrucero,patas:patasCrucero,
  mini:dibujo('<path d="M152 50L116 40H62L52 34H22V58H60L112 60Z" fill="#8b939e"/><path d="M36 34V20H58L64 34Z" fill="#4a525f"/><path d="M44 25h16v3H44Z" fill="#5fd8ff"/><path d="M38 46h42v7H38Z" fill="#ffd9a0"/><path d="M22 40L8 36V56L22 52Z" fill="#5fd8ff"/>')};
 FLOTA.abejita={name:'ABEJITA',rol:'Exploración, reconocimiento y apoyo ligero: ágil y pequeña',marca:'Chatarra Unida',clase:'Ligera',esc:1/.6,cam:.75,giro:1.4,vel:1.4,cap:-32,drill:.6,dmg:1.3,
- noz:[[-.35,-.05,-1.8],[.35,-.05,-1.8],[-2.05,.57,-.62],[2.05,.57,-.62],[-1.9,-.57,-.77],[1.9,-.57,-.77]].map(p=>p.map(v=>v*.6)),tam:[1,1,.6,.6,.6,.6],bx:1.6,bz:1.6,mini:'assets/miniaturas/abejita.jpg'};
+ noz:[[-.35,-.05,-1.8],[.35,-.05,-1.8],[-2.05,.57,-.65],[2.05,.57,-.65],[-1.9,-.57,-.8],[1.9,-.57,-.8]],tam:[1,1,.6,.6,.6,.6],bx:1.6,bz:1.6,mini:'assets/miniaturas/abejita.jpg'};
+FLOTA.abejita.patas=()=>{const mt=(c,r,m)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m}),gris=mt(0x2a2d33,.35,.8),negro=mt(0x101114,.5,.6),ama=mt(0xf0a200,.35,.3);
+ clear=hullB+.5;
+ for(const[x,z]of[[0,.8],[-.5,-.65],[.5,-.65]]){const base=new THREE.Group(),y=-.5;base.position.set(x,y,z);legs.add(base);
+  const pon=(geo,mat)=>{const o=new THREE.Mesh(geo,mat);o.castShadow=true;base.add(o);return o};
+  const funda=pon(new THREE.CylinderGeometry(.09,.09,1,14),negro),piston=pon(new THREE.CylinderGeometry(.05,.05,1,14),gris),aro=pon(new THREE.CylinderGeometry(.11,.11,.08,14),ama),pie=pon(new THREE.BoxGeometry(.24,.09,.38),negro);
+  base.userData={tren:g=>{const L=Math.max(.05,(y+clear)*g);base.visible=g>.02;funda.scale.y=L*.55;funda.position.y=-L*.275;piston.scale.y=L*.55;piston.position.y=-L*.7;aro.position.y=-L*.55;pie.position.y=-L+.045}};
+  base.userData.tren(typeof gear==='number'?gear:1)}};
 /* roles: minería y armamento de cada nave */
 const arma=(tipo,dano,cad,puntos)=>({armas:puntos,tipo,dano,cad});
 for(const[k,o]of Object.entries({
  bote:{mina:false,rol:'Exploradora: sin armas ni minería'},
- abejita:{mina:false,rol:'Exploración, reconocimiento y apoyo ligero',...arma('ligera',.06,.18,[[-.59,-.46,1.99],[.59,-.46,1.99]].map(p=>p.map(v=>v*.6)))},
+ abejita:{mina:false,rol:'Exploración, reconocimiento y apoyo ligero',...arma('ligera',.06,.18,[[-.59,-.46,1.99],[.59,-.46,1.99]])},
  colibri:{mina:false,vel:2.4,rol:'Hipersónica: viaje rápido y armas ligeras',...arma('ligera',.07,.16,[[-2.2,0,1],[2.2,0,1]])},
  manta:{mina:false,rol:'Bombardero ligero: bombas torpedo',...arma('torpedo',.9,1.1,[[0,-.9,.5]])},
  crab:{mina:true,rol:'Multipropósito: mina, recolecta, dos cañones ligeros y blaster superior',...arma('ligera',.08,.2,[[-.9,0,4],[.9,0,4]]),blaster:[0,1.7,2]},
