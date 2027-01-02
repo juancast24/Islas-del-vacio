@@ -9,7 +9,7 @@ setInterval(()=>{const todos=[...document.querySelectorAll('button')];
 for(const b of document.querySelectorAll('#arriba button'))if(/^(Ajustes|Lobby)$/.test(b.textContent))b.style.setProperty('display','block','important');
 const f=document.querySelector('#lobby .fila:last-child'),p=todos.find(b=>/^(Pantalla|Instalar)$/.test(b.textContent)&&!b.closest('#lobby'));
 if(f&&p&&!f.querySelector('.pant')){const b=document.createElement('button');b.className='pant';b.textContent=p.textContent;b.onclick=()=>p.click();f.append(b)}
-const E=document.getElementById('energia');if(!E)return;const[on,tren,flo]=E.children;
+const E=document.getElementById('energia');if(!E)return;const[on,flo,tren]=E.children;
 for(const[b,k,v]of[[on,'on',/Apagar/.test(on.textContent)],[tren,'tren',/Bajar/.test(tren.textContent)],[flo,'flota',/sí/.test(flo.textContent)]]){b.style.setProperty('background-image',U[k],'important');b.classList.toggle('vivo',v);b.setAttribute('aria-label',b.textContent)}
 let quieto=true;try{quieto=Math.abs(speed)<=3&&!jx&&!jy&&!['KeyW','KeyS','KeyA','KeyD'].some(k=>keys[k])}catch(e){}E.classList.toggle('mov',!quieto);
 const st=document.getElementById('stick').getBoundingClientRect(),cr=document.getElementById('cruz'),L=Math.max(st.right,cr&&cr.getClientRects().length?cr.getBoundingClientRect().right:0);
